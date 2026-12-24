@@ -5,6 +5,7 @@ seaborn>=0.13
 geopandas>=1.0
 osmnx>=2.0,<3
 folium>=0.17
+pyarrow>=17
 earthengine-api>=1.0
 python-dotenv>=1.0
 jupyterlab>=4.0

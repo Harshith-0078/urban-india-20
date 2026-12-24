@@ -1,0 +1,4 @@
+city,pm25_ug_m3,lowest_station,highest_station,stations_used,stations_found,period
+Bengaluru,30.7,18.7,49.6,7,13,2025-03-01 to 2026-02-28
+Visakhapatnam,51.7,51.7,51.7,1,1,2025-03-01 to 2026-02-28
+Delhi,98.8,75.0,127.4,33,38,2025-03-01 to 2026-02-28

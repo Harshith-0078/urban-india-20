@@ -1,0 +1,53 @@
+city,location_id,station,valid_days,worst_quarter_pct,pm25_mean,used
+Bengaluru,5548,"BTM Layout, Bengaluru - CPCB-3379546",220,48,30.4,False
+Bengaluru,5574,"City Railway Station, Bengaluru - KSPCB-3379548",0,0,,False
+Bengaluru,5607,"Peenya, Bengaluru - CPCB-3379547",279,60,22.8,True
+Bengaluru,5644,"Sanegurava Halli, Bengaluru - KSPCB-3379549",0,0,,False
+Bengaluru,6973,"Jayanagar 5th Block, Bengaluru - KSPCB-3379535",296,76,30.2,True
+Bengaluru,6974,"Bapuji Nagar, Bengaluru - KSPCB-3379532",263,42,27.1,False
+Bengaluru,6975,"Silk Board, Bengaluru - KSPCB-3379537",287,73,30.9,True
+Bengaluru,6983,"Hombegowda Nagar, Bengaluru - KSPCB-3379534",320,78,18.7,True
+Bengaluru,6984,"Hebbal, Bengaluru - KSPCB-3379533",311,81,25.7,True
+Bengaluru,3409312,"BWSSB Kadabesanahalli, Bengaluru - CPCB-6069431",77,0,55.8,False
+Bengaluru,3409385,"RVCE-Mailasandra, Bengaluru - KSPCB-3379807",287,74,49.6,True
+Bengaluru,3409388,"Kasturi Nagar, Bengaluru - KSPCB-3379810",215,44,32.3,False
+Bengaluru,3409393,"Shivapura_Peenya, Bengaluru - KSPCB-3379815",280,68,36.8,True
+Visakhapatnam,5628,"GVM Corporation, Visakhapatnam - APPCB-3379558",315,76,51.7,True
+Delhi,17,"R K Puram, Delhi - DPCC-3379481",319,80,108.4,True
+Delhi,50,"Punjabi Bagh, Delhi - DPCC-3379482",309,80,105.6,True
+Delhi,235,"Anand Vihar, New Delhi - DPCC-3379575",328,81,117.5,True
+Delhi,5404,"Pusa, Delhi - IMD-3379470",267,62,84.3,False
+Delhi,5541,"Burari Crossing, New Delhi - IMD-3379467",287,70,98.3,True
+Delhi,5570,"Aya Nagar, New Delhi - IMD-3379471",283,46,77.5,False
+Delhi,5586,"Sirifort, Delhi - CPCB-3379479",327,81,100.3,True
+Delhi,5610,"North Campus, DU, Delhi - IMD-3379468",305,76,94.2,True
+Delhi,5613,"ITO, New Delhi - CPCB-3379477",313,78,101.0,True
+Delhi,5622,"NSIT Dwarka, Delhi - CPCB-3379476",325,81,77.7,True
+Delhi,5626,"DTU, New Delhi - CPCB-3379478",318,81,85.8,True
+Delhi,5627,"CRRI Mathura Road, New Delhi - IMD-3379466",316,77,87.2,True
+Delhi,5630,"Shadipur, Delhi - CPCB-3379474",325,79,93.3,True
+Delhi,5634,"Lodhi Road, New Delhi - IMD-3379472",251,53,83.7,False
+Delhi,5650,"IGI Airport (T3), Delhi - IMD-3379469",273,45,78.5,False
+Delhi,6356,"Pusa, Delhi - DPCC-3379541",328,82,89.7,True
+Delhi,6358,"Mandir Marg, New Delhi - DPCC-3379480",312,77,79.9,True
+Delhi,6359,"IHBAS, Dilshad Garden,New Delhi - CPCB-3379475",329,80,79.6,True
+Delhi,6929,"Major Dhyan Chand National Stadium, Delhi - DPCC-3379510",327,81,85.5,True
+Delhi,6932,"Alipur, Delhi - DPCC-3379585",324,80,98.4,True
+Delhi,6934,"Dr. Karni Singh Shooting Range, Delhi - DPCC-3379506",324,80,91.4,True
+Delhi,6938,"Vivek Vihar, Delhi - DPCC-3379520",315,78,110.4,True
+Delhi,6957,"Jawaharlal Nehru Stadium, Delhi - DPCC-3379509",319,82,86.8,True
+Delhi,6960,"Patparganj, Delhi - DPCC-3379516",325,82,99.7,True
+Delhi,8235,"Jahangirpuri, Delhi - DPCC-3379508",327,80,127.4,True
+Delhi,8239,"Okhla Phase-2, Delhi - DPCC-3379513",321,81,94.1,True
+Delhi,8365,"Nehru Nagar, Delhi - DPCC-3379514",335,82,108.5,True
+Delhi,8472,"Bawana, Delhi - DPCC-3379538",334,81,118.8,True
+Delhi,8475,"Sonia Vihar, Delhi - DPCC-3379517",326,82,100.7,True
+Delhi,8915,"Wazirpur, Delhi - DPCC-3379519",328,81,121.6,True
+Delhi,8917,"Ashok Vihar, Delhi - DPCC-3379505",331,81,109.9,True
+Delhi,10484,"Sri Aurobindo Marg, Delhi - DPCC-3379540",310,79,75.0,True
+Delhi,10485,"Narela, Delhi - DPCC-3379511",330,79,105.9,True
+Delhi,10486,"Mundka, Delhi - DPCC-3379539",321,76,112.4,True
+Delhi,10488,"Najafgarh, Delhi - DPCC-3379512",324,81,76.2,True
+Delhi,10831,"Rohini, Delhi - DPCC-3379515",330,81,113.2,True
+Delhi,11603,"Chandni Chowk, Delhi - IITM-3379665",278,69,107.2,True
+Delhi,11607,"Lodhi Road, Delhi - IITM-3379667",247,27,71.9,False

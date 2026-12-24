@@ -1,0 +1,4 @@
+city,osm_id,boundary_note,center_lat,center_lon,airport_iata,rail_hubs,metro_not_open,metro_partly_open,metro_note
+Delhi,R1942586,"National Capital Territory. The OSM 'city' relation (R21180767) omits New Delhi and the Cantonment, so it is not used.",28.6139,77.2090,DEL,New Delhi|Delhi Junction|Hazrat Nizamuddin Junction,,,
+Bengaluru,R7902476,Municipal boundary (former BBMP area),12.9716,77.5946,BLR,Krantivira Sangolli Rayanna (Bengaluru)|Yesvantpur Junction|Sir M Visvesvaraya Terminal,Phase 2A|Phase 2B|Test track,Pink Line,"Blue Line and the underground Pink Line were not open on 24 Dec 2026, but OSM maps them as normal track"
+Visakhapatnam,R17493324,Greater Visakhapatnam Municipal Corporation,17.7041,83.2977,VTZ,Visakhapatnam,,,
