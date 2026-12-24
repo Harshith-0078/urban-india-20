@@ -221,3 +221,31 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# ---- Urban India 20 project rules ----
+# Secrets: never commit these
+.env
+.env.*
+!.env.example
+credentials.json
+*service-account*.json
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# OSMnx download cache and large geospatial files
+cache/
+*.tif
+*.tiff
+*.osm.pbf
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/

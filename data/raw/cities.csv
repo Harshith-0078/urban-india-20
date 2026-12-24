@@ -1,0 +1,21 @@
+city,state,tier_group
+Delhi,Delhi (NCT),Metropolitan
+Mumbai,Maharashtra,Metropolitan
+Bengaluru,Karnataka,Metropolitan
+Chennai,Tamil Nadu,Metropolitan
+Hyderabad,Telangana,Metropolitan
+Kolkata,West Bengal,Metropolitan
+Pune,Maharashtra,Metropolitan
+Ahmedabad,Gujarat,Growth Hub
+Surat,Gujarat,Growth Hub
+Jaipur,Rajasthan,Growth Hub
+Lucknow,Uttar Pradesh,Growth Hub
+Indore,Madhya Pradesh,Growth Hub
+Nagpur,Maharashtra,Growth Hub
+Coimbatore,Tamil Nadu,Growth Hub
+Visakhapatnam,Andhra Pradesh,Regional Emerging
+Bhubaneswar,Odisha,Regional Emerging
+Kochi,Kerala,Regional Emerging
+Vijayawada,Andhra Pradesh,Regional Emerging
+Mysuru,Karnataka,Regional Emerging
+Bhopal,Madhya Pradesh,Regional Emerging
