@@ -31,6 +31,8 @@ const known = k => CITIES.filter(c => c[k] !== null);
 const topOf = k => Math.max(...known(k).map(c => c[k]));
 const byId = id => CITIES.find(c => c.id === id);
 const slow = matchMedia("(prefers-reduced-motion: reduce)");
+const EDGE = new Set(["delhi", "surat", "indore"]);  // boundary drawn differently, which affects green cover and road density
+const edged = () => topic === "green" || topic === "roads";
 let topic = "pm25", shown = null, current = null, homeScroll = 0;
 
 /* ---------- banknote lines, like the fine patterns printed on ID cards ---------- */
@@ -121,6 +123,7 @@ function paint(move) {
   $("limit").hidden = topic !== "pm25";
   $("limit").style.setProperty("--at", 40 / max);
   $("star").hidden = !CITIES.some(c => c.low.includes(topic));
+  $("edges").hidden = !edged();
   $("chart").classList.toggle("yesno", topic === "metro");
   const items = [...list.children], was = new Map(items.map(li => [li, li.offsetTop]));
   const city = li => byId(li.dataset.id);
@@ -129,7 +132,7 @@ function paint(move) {
     a.classList.toggle("none", v === null);
     a.classList.toggle("off", v === 0);
     a.style.setProperty("--len", v === null ? 0 : v / max * 100 + "%");
-    a.querySelector(".name").textContent = c.name + (c.low.includes(topic) ? " *" : "");
+    a.querySelector(".name").textContent = c.name + (c.low.includes(topic) ? " *" : "") + (edged() && EDGE.has(c.id) ? " †" : "");
     a.querySelector(".num").textContent = v === null ? "No data" : t.show(v);
     list.append(li);
   });
