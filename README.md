@@ -2,7 +2,7 @@
 
 A data-driven comparison of livability, infrastructure, environmental quality and affordability across 20 Indian cities.
 
-**Status:** Phase 3 of 6 complete (raw data collected for all 20 cities).
+**Status:** Phase 4 of 6 complete (clean 20-city table ready).
 
 The 20 cities are a purposive sample, not an official ranking or a representative sample of urban India.
 
@@ -24,6 +24,8 @@ The 20 cities are a purposive sample, not an official ranking or a representativ
 | `cost_of_living_index` | Affordability | ₹ per month, one person, excluding rent | Numbeo (dated snapshot) |
 
 Every collected value is logged with its URL, reference year and access date in `data/raw/source_log.csv`. Missing values stay missing.
+
+The final table is [`urban_india_20_master.csv`](data/processed/urban_india_20_master.csv), explained in the [data dictionary](data/processed/data_dictionary.md) and built by `notebooks/02_data_cleaning.ipynb`.
 
 ## Pilot maps
 
