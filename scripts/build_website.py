@@ -1,10 +1,11 @@
 """Build the website's data and dark maps in docs/ from the project files.
 
     python scripts/build_website.py          # everything (needs the map data; downloads it if not cached)
-    python scripts/build_website.py data     # only docs/data.js, keeps the maps
+    python scripts/build_website.py data     # only docs/data.js, keeps the maps; also run this after editing style.css or app.js
 
 The page itself is docs/index.html. GitHub Pages serves the docs folder.
 """
+import hashlib
 import json
 import re
 import sys
@@ -87,4 +88,9 @@ if __name__ == "__main__":
             ratio=round((lambda s: s[0] / s[1])(Image.open(DOCS / f"maps/{r.city.lower()}.webp").size), 4)))
     assert len(cities) == 20 and sum(c["pm25"] is None for c in cities) == 2 and sum(c["cost"] is None for c in cities) == 1
     old.write_text("const INDIA = " + json.dumps(country) + ";\nconst CITIES = " + json.dumps(cities, ensure_ascii=False) + ";\n", encoding="utf-8")
+    # Mark each file with a short code of its contents, so browsers never mix a new page with old saved files
+    page = DOCS / "index.html"
+    stamp = lambda m: f'"{m[1]}?v={hashlib.md5((DOCS / m[1]).read_bytes()).hexdigest()[:8]}"'
+    html = re.sub(r'"(style\.css|data\.js|app\.js)(?:\?v=\w+)?"', stamp, page.read_text(encoding="utf-8"))
+    page.write_text(html, encoding="utf-8")
     print(f"docs/data.js: {len(cities)} cities, {old.stat().st_size / 1024:.0f} KB; maps: {len(list((DOCS / 'maps').glob('*.webp')))}")
