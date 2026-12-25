@@ -2,132 +2,171 @@
 const $ = id => document.getElementById(id);
 const rupees = v => "₹" + Math.round(v).toLocaleString("en-IN");
 const one = v => v.toFixed(1);
+const million = v => v < 1 ? v.toFixed(2) : one(v);
+const COLOR = { "Metropolitan": "var(--gold)", "Growth Hub": "var(--green)", "Regional Emerging": "var(--orange)" };
+const GROUP = { "Metropolitan": "Metropolitan cities", "Growth Hub": "Growth hubs", "Regional Emerging": "Regional cities" };
 
-// What can be compared. "say" is the sentence shown above the cities.
-const MODES = {
-  pm25: { tab: "Air pollution", hue: "--red", low: "#572a45", show: v => one(v), ends: "µg/m³",
-    say: "Delhi's yearly average PM2.5 is 98.7 µg/m³. The next highest is Lucknow, at 56.9. India's limit is 40, and 11 of the 18 cities with data are above it. Brighter red means more polluted air." },
-  green: { tab: "Green cover", hue: "--green", low: "#1c4350", show: v => one(v) + "%", ends: "of the city",
-    say: "In 16 of the 20 cities, less than 15% of the land is trees, grass or shrub. Visakhapatnam and Mumbai stand out because large forests lie inside their boundaries." },
-  roads: { tab: "Roads", hue: "--orange", low: "#573a44", show: v => one(v), ends: "km per sq km",
-    say: "Mysuru and Indore have the most road for their size, about 22 km in every square km. Dense roads do not mean less traffic." },
-  cost: { tab: "Living cost", hue: "--gold", low: "#4a4447", show: rupees, ends: "a month",
-    say: "One person's monthly cost, without rent, is highest in Mumbai. That is only 30% above the lowest, Coimbatore. Rent differs much more between cities." },
-  metro: { tab: "Metro", hue: "--blue", low: "#22396f", show: v => v ? "Running" : "None",
-    say: "14 of the 20 cities have a metro carrying passengers. All 7 metropolitan cities have one, but only 2 of the 6 regional ones." },
+const TOPICS = {
+  pm25: { tab: "Air", show: one, unit: "µg/m³", name: "PM2.5",
+    head: "Delhi has far more PM2.5 than any other city measured",
+    more: "PM2.5 is fine dust, in µg/m³, averaged over a year. 11 of the 18 cities with data are above India's limit, and all 18 are above the WHO guideline of 5." },
+  green: { tab: "Green cover", show: v => one(v) + "%", unit: "of the city", name: "Green cover",
+    head: "Most of these cities are less than 15% green",
+    more: "Share of the city that is trees, grass or shrub. Visakhapatnam and Mumbai stand out because large forests lie inside their boundaries." },
+  roads: { tab: "Roads", show: one, unit: "km per sq km", name: "Road density",
+    head: "Mysuru and Indore have the densest roads",
+    more: "Km of road in each square km of city. Dense roads do not mean less traffic." },
+  cost: { tab: "Living cost", show: rupees, unit: "a month", name: "Living cost",
+    head: "Without rent, living costs are fairly close",
+    more: "Estimated monthly cost for one person. The highest is only 30% above the lowest. Rent is left out, and it differs much more between cities." },
+  pax: { tab: "Airport", show: million, unit: "million a year", name: "Airport passengers",
+    head: "Four airports carry most of the passengers",
+    more: "Passengers in millions, April 2025 to March 2026. Delhi, Mumbai, Bengaluru and Hyderabad handle 64% of the total for these 20 cities." },
+  metro: { tab: "Metro", show: v => v ? "Running" : "None", name: "Metro",
+    head: "All seven metropolitan cities have a metro",
+    more: "So do 5 of the 7 growth hubs, but only 2 of the 6 regional cities. Running means it carries passengers." },
 };
-const FACTS = [
-  { k: "pm25", name: "PM2.5, yearly average", unit: "µg/m³", c: "--red", show: one },
-  { k: "green", name: "Green cover", unit: "% of the city", c: "--green", show: one },
-  { k: "roads", name: "Road density", unit: "km per sq km", c: "--orange", show: one },
-  { k: "cost", name: "Living cost for one person, without rent", unit: "a month", c: "--gold", show: rupees },
-  { k: "pax", name: "Airport passengers, April 2025 to March 2026", unit: "million", c: "--blue", show: v => v < 1 ? v.toFixed(2) : one(v) },
-];
 const known = k => CITIES.filter(c => c[k] !== null);
-const range = k => { const v = known(k).map(c => c[k]); return [Math.min(...v), Math.max(...v)]; };
-let mode = "pm25";
+const top_ = k => Math.max(...known(k).map(c => c[k]));
+const slow = matchMedia("(prefers-reduced-motion: reduce)");
+let topic = "pm25";
 
-/* ---------- the cities at one scale ---------- */
-$("tiers").innerHTML = ["Metropolitan", "Growth Hub", "Regional Emerging"].map(g => `
-  <div class="tier"><h2>${{ "Metropolitan": "Metropolitan cities", "Growth Hub": "Growth hubs", "Regional Emerging": "Regional cities" }[g]}</h2>
-  <div class="shapes">${CITIES.filter(c => c.group === g).map(c => `
-    <button class="city" data-id="${c.id}" style="--w:${c.w};--h:${c.h}">
-      <svg viewBox="0 0 ${c.w} ${c.h}" aria-hidden="true"><path fill-rule="evenodd" d="${c.path}"/></svg>
-      <span><b>${c.name}</b><span class="val"></span></span>
-    </button>`).join("")}</div></div>`).join("");
-$("modes").innerHTML = Object.entries(MODES).map(([k, m]) => `<button data-mode="${k}">${m.tab}</button>`).join("");
+/* ---------- India and the bars ---------- */
+const LEFT = new Set(["ahmedabad", "surat", "mumbai", "kochi", "coimbatore", "mysuru", "jaipur", "indore", "bengaluru"]);
+$("india").setAttribute("viewBox", `-6 -2 ${INDIA.w + 12} ${INDIA.h + 4}`);
+$("india").innerHTML = `<path class="country" d="${INDIA.path}"/>` + CITIES.map(c => `
+  <a href="#/${c.id}" data-id="${c.id}" style="--c:${COLOR[c.group]}" aria-label="${c.name}"><circle class="hit" cx="${c.x}" cy="${c.y}" r="5"/>
+  <circle class="dot" cx="${c.x}" cy="${c.y}" r="3"/><text y="${c.y}" text-anchor="${LEFT.has(c.id) ? "end" : "start"}">${c.name}</text></a>`).join("");
+$("groups").innerHTML = Object.keys(GROUP).map(g => `<li><svg viewBox="0 0 16 18" aria-hidden="true"><path d="M1 18V8a7 7 0 0 1 14 0v10z" fill="${COLOR[g]}"/></svg>${GROUP[g]}</li>`).join("");
+$("tabs").innerHTML = Object.entries(TOPICS).map(([k, t]) => `<button type="button" data-k="${k}">${t.tab}</button>`).join("");
+$("rows").innerHTML = CITIES.map(c => `<li data-id="${c.id}"><a href="#/${c.id}" data-id="${c.id}" style="--c:${COLOR[c.group]}"><span class="name">${c.name}</span><span class="bit"></span><span class="num"></span></a></li>`).join("");
 
-function paint() {
-  const m = MODES[mode], [lo, hi] = range(mode);
-  $("cities").style.setProperty("--hue", `var(${m.hue})`);
-  $("cities").style.setProperty("--low", m.low);
-  $("reading").textContent = m.say;
-  $("modes").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === mode));
-  const mix = t => `color-mix(in oklab, var(--hue) ${Math.round(100 * t)}%, var(--low))`;
-  $("key").innerHTML = mode === "metro"
-    ? `<div class="pair"><span><i style="background:${mix(1)}"></i>Running</span><span><i style="background:${mix(0)}"></i>None</span></div>`
-    : `<div class="ends"><span>${m.show(lo)}</span><span>${m.show(hi)} ${m.ends}</span></div><div class="ramp"></div>`;
-  document.querySelectorAll(".city").forEach(el => {
-    const v = CITIES.find(c => c.id === el.dataset.id)[mode];
-    el.classList.toggle("none", v === null);
-    el.style.setProperty("--fill", v === null ? "transparent" : mix((v - lo) / (hi - lo)));
-    el.querySelector(".val").textContent = v === null ? "No data" : m.show(v);
+function paint(move) {
+  const t = TOPICS[topic], max = top_(topic), list = $("rows");
+  $("finding").textContent = t.head;
+  $("more").textContent = t.more;
+  $("tabs").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === topic));
+  $("limit").hidden = topic !== "pm25";
+  $("limit").style.setProperty("--at", 40 / max);
+  list.parentElement.classList.toggle("yesno", topic === "metro");
+  const items = [...list.children], was = new Map(items.map(li => [li, li.offsetTop]));
+  const isLow = li => CITIES.find(c => c.id === li.dataset.id).low.includes(topic);
+  $("star").hidden = !items.some(isLow);
+  const value = li => CITIES.find(c => c.id === li.dataset.id)[topic];
+  items.sort((a, b) => (value(b) ?? -1) - (value(a) ?? -1) || a.dataset.id.localeCompare(b.dataset.id)).forEach(li => {
+    const v = value(li), a = li.firstElementChild;
+    a.classList.toggle("none", v === null);
+    a.classList.toggle("off", v === 0);
+    a.style.setProperty("--len", v === null ? 0 : v / max * 100 + "%");
+    a.querySelector(".num").textContent = v === null ? "No data" : t.show(v);
+    a.querySelector(".name").textContent = CITIES.find(c => c.id === li.dataset.id).name + (isLow(li) ? " *" : "");
+    list.append(li);
+  });
+  if (move && !slow.matches) items.forEach(li => {
+    const d = was.get(li) - li.offsetTop;
+    if (d) li.animate([{ transform: `translateY(${d}px)` }, { transform: "none" }], { duration: 500, easing: "cubic-bezier(.2,.8,.2,1)" });
+  });
+  $("india").querySelectorAll("a").forEach(a => {
+    const c = CITIES.find(c => c.id === a.dataset.id), v = c[topic];
+    const r = topic === "metro" ? 3.6 : v === null ? 2.4 : 1.4 + 5.4 * Math.sqrt(v / max);
+    a.classList.toggle("none", v === null || v === 0);
+    a.querySelector(".dot").setAttribute("r", r);
+    a.querySelector("text").setAttribute("x", c.x + (LEFT.has(c.id) ? -r - 1.8 : r + 1.8));
   });
 }
-$("modes").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { mode = b.dataset.mode; paint(); } });
-$("tiers").addEventListener("click", e => { const b = e.target.closest(".city"); if (b) location.hash = "/" + b.dataset.id; });
-$("tiers").addEventListener("pointerover", e => { const b = e.target.closest(".city"); if (b) new Image().src = `maps/${b.dataset.id}.webp`; });
+$("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b && b.dataset.k !== topic) { topic = b.dataset.k; paint(true); } });
+for (const type of ["pointerover", "pointerout", "focusin", "focusout"]) $("compare").addEventListener(type, e => {
+  const a = e.target.closest("[data-id]");
+  if (!a) return;
+  const on = type === "pointerover" || type === "focusin";
+  document.querySelectorAll(`#compare a[data-id="${a.dataset.id}"]`).forEach(x => x.classList.toggle("on", on));
+  if (on) new Image().src = `maps/${a.dataset.id}.webp`;
+});
+$("tint").addEventListener("click", () => {
+  const plain = $("frame").classList.toggle("plain");
+  $("tint").setAttribute("aria-pressed", plain);
+  $("tint").textContent = plain ? "Match the dark page" : "Show original colours";
+});
 
 /* ---------- one city ---------- */
-function strip(f, city) {
-  const [lo, hi] = range(f.k), x = v => 1 + 98 * (v - lo) / (hi - lo);
-  const tick = (c, me) => `<line class="${me ? "me" : ""}" x1="${x(c[f.k])}%" x2="${x(c[f.k])}%" y1="${me ? 3 : 6}" y2="${me ? 19 : 16}"/>`;
-  return `<svg class="strip" aria-hidden="true" style="--c:var(${f.c})"><rect x="0" y="10.5" width="100%" height="1"/>${
-    known(f.k).filter(c => c !== city).map(c => tick(c)).join("")}${tick(city, true)}</svg>`;
+function line(k, c) {
+  const t = TOPICS[k], v = c[k];
+  if (v === null) return `<div><dt>${t.name}</dt><dd>No data</dd><dd class="say">${c.gap}.</dd></div>`;
+  if (k === "metro") return `<div><dt>Metro</dt><dd>${v ? "Running" : "None"}</dd></div>`;
+  const others = known(k).filter(o => o !== c), below = others.filter(o => o[k] < v).length, n = others.length + 1;
+  const say = [below === n - 1 ? `Highest of ${n} cities` : below === 0 ? `Lowest of ${n} cities` : `Higher than ${below} of the other ${n - 1}`];
+  if (k === "pm25") say.push(`${c.monitors} monitor${c.monitors === 1 ? "" : "s"}`);
+  if (k === "cost") say.push("rent not included");
+  if (k === "pax") say.push(c.airport.replace(/^(\w+), /, "$1 is ").replace("boundary", "the boundary"));
+  if (c.low.includes(k)) say.push("low confidence");
+  return `<div><dt>${t.name}</dt><dd>${t.show(v)} <small>${t.unit}</small></dd><dd class="say">${say.join(", ")}</dd></div>`;
 }
-function fact(f, c) {
-  const v = c[f.k];
-  if (v === null) return `<div class="fact"><dt>${f.name}</dt><dd><div class="v">No data</div><div class="say">${c.gap}.</div></dd></div>`;
-  const others = known(f.k).filter(o => o !== c), below = others.filter(o => o[f.k] < v).length;
-  const place = below === others.length ? `Highest of ${others.length + 1} cities` : below === 0 ? `Lowest of ${others.length + 1} cities`
-    : `Higher than ${below} of the other ${others.length}`;
-  const extra = [f.k === "pm25" ? `${c.monitors} monitor${c.monitors === 1 ? "" : "s"}` : "", c.low.includes(f.k) ? "low confidence" : ""].filter(Boolean).join(", ");
-  return `<div class="fact"><dt>${f.name}</dt><dd><div class="v">${f.show(v)} <small>${f.unit}</small></div>${strip(f, c)}<div class="say">${place}${extra ? ` (${extra})` : ""}</div></dd></div>`;
-}
-const swatch = {
-  line: (col, w) => `<svg viewBox="0 0 26 14"><path d="M1 7H25" stroke="${col}" stroke-width="${w}"/></svg>`,
-  area: col => `<svg viewBox="0 0 26 14"><rect width="24" height="13" rx="2" fill="${col}"/></svg>`,
-};
+const stroke = (col, w) => `<svg viewBox="0 0 26 14"><path d="M1 7H25" stroke="${col}" stroke-width="${w}"/></svg>`;
+const area = col => `<svg viewBox="0 0 26 14"><rect width="24" height="13" rx="2" fill="${col}"/></svg>`;
+
 function cityPage(c) {
   const i = CITIES.indexOf(c), prev = CITIES.at(i - 1), next = CITIES[(i + 1) % CITIES.length];
   const legend = [
-    [swatch.line("#e9b949", 2.5), c.id === "surat" ? "12 km circle, not the official boundary" : "City boundary"],
-    [swatch.area("#2c7d55"), "Parks, forest, grass"], [swatch.area("#2f62ad"), "Water"],
-    [swatch.line("#7f90bf", 2.5), "Main roads"], [swatch.line("#34497f", 2.5), "Secondary roads"],
-    c.metroDrawn ? [`<svg viewBox="0 0 26 14"><path d="M1 7H25" stroke="#ff5148" stroke-width="3"/><circle cx="13" cy="7" r="3.6" fill="#0b1a40" stroke="#ff5148" stroke-width="2"/></svg>`, "Metro line and station"] : ["", "No metro running"],
+    [stroke("#e9b949", 2.5), c.id === "surat" ? "12 km circle, not the official boundary" : "City boundary"],
+    [area("#2c7d55"), "Parks, forest, grass"], [area("#2f62ad"), "Water"], [stroke("#7f90bf", 2.5), "Main roads"], [stroke("#34497f", 2.5), "Secondary roads"],
+    c.metroDrawn ? [`<svg viewBox="0 0 26 14"><path d="M1 7H25" stroke="#ff5148" stroke-width="3"/><circle cx="13" cy="7" r="3.6" fill="#0b1a40" stroke="#ff5148" stroke-width="2"/></svg>`, "Metro"] : ["", "No metro running"],
     [`<svg viewBox="0 0 26 14"><rect x="8" y="2" width="10" height="10" fill="#f3f1ea"/></svg>`, "Main railway station"],
     [`<svg viewBox="0 0 26 14"><path d="M13 1l7 12H6z" fill="#ff9a3d"/></svg>`, "Airport"],
   ];
-  $("view").innerHTML = `
-    <div class="steps"><a href="#cities">Back to all cities</a><span><a href="#/${prev.id}">Previous: ${prev.name}</a><a href="#/${next.id}">Next: ${next.name}</a></span></div>
-    <div class="name"><h1 tabindex="-1">${c.name}</h1><span class="local" lang="${c.lang}">${c.local}</span></div>
-    <p class="where">${c.state}. Mapped area ${c.area.toLocaleString("en-IN")} sq km. Data as of 25-12-2026.</p>
-    <div class="detail">
-      <figure class="map" style="--r:${c.ratio}">
-        <div class="pane"><img src="maps/${c.id}.webp" alt="Map of ${c.name} with its boundary, parks, water, main roads, ${c.metroDrawn ? "metro lines, " : ""}main railway stations and airport"></div>
-        <figcaption>
-          <div class="row"><button type="button" id="zoom">Zoom in</button><a href="https://github.com/Harshith-0078/urban-india-20/blob/main/visualisations/city_maps/${c.id}.png">Light version for printing</a></div>
-          <ul class="legend">${legend.map(([s, t]) => `<li>${s}${t}</li>`).join("")}</ul>
-        </figcaption>
-      </figure>
-      <dl class="facts">${FACTS.map(f => fact(f, c)).join("")}
-        <div class="fact"><dt>Metro</dt><dd><div class="v">${c.metro ? "Running" : "None running"}</div></dd></div>
-        <div class="fact"><dt>Airport</dt><dd><div class="v">${c.airport.replace(/^(\w+), /, "$1 <small>") + "</small>"}</div></dd></div>
-      </dl>
-    </div>`;
-  const pane = $("view").querySelector(".pane"), img = pane.firstElementChild;
-  const zoom = e => {
-    const r = img.getBoundingClientRect(), k = Math.min(r.width / img.naturalWidth, r.height / img.naturalHeight);
-    const at = e.target === img ? [(e.clientX - r.left) / k, (e.clientY - r.top) / k] : [img.naturalWidth / 2, img.naturalHeight / 2];
-    const big = pane.classList.contains("big");
-    pane.style.height = big ? "" : pane.offsetHeight + "px";
-    pane.classList.toggle("big");
-    $("zoom").textContent = big ? "Zoom in" : "Zoom out";
-    if (!big) pane.scrollTo(at[0] - pane.clientWidth / 2, at[1] - pane.clientHeight / 2);
+  $("view").innerHTML = `<div class="stage">
+    <div class="over go"><a href="#compare">Back to all cities</a><a href="#/${prev.id}">Previous: ${prev.name}</a><a href="#/${next.id}">Next: ${next.name}</a></div>
+    <div class="canvas"><img src="maps/${c.id}.webp" draggable="false" alt="Map of ${c.name} with its boundary, parks, water, main roads, ${c.metroDrawn ? "metro lines, " : ""}main railway stations and airport"></div>
+    <div class="over tools"><button type="button" data-z="1.6">Zoom in</button><button type="button" data-z="0.625">Zoom out</button><button type="button" data-z="0">Whole city</button>
+      <a href="https://github.com/Harshith-0078/urban-india-20/blob/main/visualisations/city_maps/${c.id}.png">Light version</a></div>
+    <ul class="legend">${legend.map(([s, t]) => `<li>${s}${t}</li>`).join("")}<li>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>${/pune|ahmedabad/.test(c.id) ? `, boundary <a href="https://github.com/datameet/Municipal_Spatial_Data">DataMeet</a>` : ""}</li></ul>
+    <article class="stone" style="--c:${COLOR[c.group]}">
+      <div class="cap${c.local.length > 11 ? " long" : ""}" lang="${c.lang}">${c.local}</div>
+      <h1 tabindex="-1"${c.name.length > 10 ? ' class="long"' : ""}>${c.name}</h1>
+      <p class="where">${c.state}, ${c.area.toLocaleString("en-IN")} sq km mapped</p>
+      <dl>${Object.keys(TOPICS).map(k => line(k, c)).join("")}</dl>
+    </article></div>`;
+  return $("view").querySelector("img");
+}
+
+/* Drag, scroll or use the buttons to move around the map. */
+function mapControls(img) {
+  const canvas = img.parentElement, stage = canvas.parentElement, stone = stage.querySelector(".stone");
+  let s = 1, x = 0, y = 0, fit = 1, drag = null;
+  const put = () => { img.style.transform = `translate(${x}px, ${y}px) scale(${s})`; canvas.classList.toggle("zoomed", s > fit * 1.01); };
+  const whole = () => {
+    const over = getComputedStyle(canvas).position === "absolute";  // the stone covers part of the map
+    const left = over ? stone.offsetLeft + stone.offsetWidth + 24 : 12, right = 16, up = over ? 48 : 0, down = over ? stage.querySelector(".legend").offsetHeight + 56 : 0;
+    const w = canvas.clientWidth - left - right, h = canvas.clientHeight - up - down;
+    s = fit = Math.min(w / img.naturalWidth, h / img.naturalHeight);
+    x = left + (w - img.naturalWidth * s) / 2;
+    y = up + (h - img.naturalHeight * s) / 2;
+    put();
   };
-  img.addEventListener("click", zoom);
-  $("zoom").addEventListener("click", zoom);
-  return img;
+  const zoom = (k, cx, cy) => {
+    const n = Math.min(Math.max(s * k, fit), fit * 9);
+    if (n === fit) return whole();
+    x = cx - (cx - x) * n / s; y = cy - (cy - y) * n / s; s = n; put();
+  };
+  canvas.addEventListener("wheel", e => { e.preventDefault(); const r = canvas.getBoundingClientRect(); zoom(Math.exp(-e.deltaY * .0015), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+  canvas.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse" && s <= fit * 1.01) return; drag = [e.clientX - x, e.clientY - y]; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener("pointermove", e => { if (drag) { x = e.clientX - drag[0]; y = e.clientY - drag[1]; put(); } });
+  for (const end of ["pointerup", "pointercancel"]) canvas.addEventListener(end, () => { drag = null; });
+  stage.querySelector(".tools").addEventListener("click", e => {
+    const k = e.target.dataset.z;
+    if (k === undefined) return;
+    if (+k) zoom(+k, x + img.naturalWidth * s / 2 > 0 ? canvas.clientWidth * (stone.offsetTop && canvas.clientWidth > 900 ? .62 : .5) : 0, canvas.clientHeight / 2); else whole();
+  });
+  new ResizeObserver(whole).observe(canvas);
+  whole();
 }
 
 /* ---------- moving between the two views ---------- */
-const slow = matchMedia("(prefers-reduced-motion: reduce)");
 history.scrollRestoration = "manual";
 let current = null, homeScroll = 0;
 async function show(first) {
   const id = location.hash.startsWith("#/") ? location.hash.slice(2) : null, city = CITIES.find(c => c.id === id) || null;
   if (city === current && !first) return;
-  const before = current, shapeOf = c => c && document.querySelector(`.city[data-id="${c.id}"] svg`);
+  const before = current;
   if (!before && city) homeScroll = first ? 0 : scrollY;
   const swap = async () => {
     current = city;
@@ -137,56 +176,21 @@ async function show(first) {
     document.documentElement.style.scrollBehavior = "auto";
     if (city) {
       const img = cityPage(city);
-      await Promise.race([img.decode().catch(() => {}), new Promise(r => setTimeout(r, 900))]);
       scrollTo(0, 0);
+      await Promise.race([img.decode().catch(() => {}), new Promise(r => setTimeout(r, 900))]);
+      if (img.naturalWidth) mapControls(img); else img.addEventListener("load", () => mapControls(img), { once: true });
       if (!first) $("view").querySelector("h1").focus({ preventScroll: true });
-      return img;
-    }
-    if (before) {
-      if (location.hash === "#cities" || !location.hash) scrollTo(0, homeScroll);
+    } else if (before) {
+      $("view").innerHTML = "";
+      if (location.hash === "#compare" || !location.hash) scrollTo(0, homeScroll);
       else document.querySelector(location.hash)?.scrollIntoView();
-      const b = document.querySelector(`.city[data-id="${before.id}"]`);
-      b.focus({ preventScroll: true });
-      return b.querySelector("svg");
+      document.querySelector(`#rows a[data-id="${before.id}"]`).focus({ preventScroll: true });
     }
+    document.documentElement.style.scrollBehavior = "";
   };
-  if (first || slow.matches || !document.startViewTransition) { await swap(); document.documentElement.style.scrollBehavior = ""; return; }
-  const from = before ? $("view").querySelector(".pane img") : shapeOf(city);
-  if (from) from.style.viewTransitionName = "chosen";
-  let to;
-  const t = document.startViewTransition(async () => {
-    to = await swap();
-    if (from) from.style.viewTransitionName = "";
-    if (to) to.style.viewTransitionName = "chosen";
-  });
-  t.finished.finally(() => { if (to) to.style.viewTransitionName = ""; document.documentElement.style.scrollBehavior = ""; });
+  if (first || slow.matches || !document.startViewTransition) await swap(); else document.startViewTransition(swap).ready.catch(() => {});  // skipped when the next click comes first
 }
 addEventListener("hashchange", () => show(false));
 
-/* ---------- table ---------- */
-const COLS = [["name", "City", ""], ["pm25", "PM2.5", "µg/m³"], ["green", "Green cover", "% of city"], ["roads", "Road density", "km per sq km"],
-  ["cost", "Living cost", "₹ a month, no rent"], ["pax", "Airport passengers", "million a year"], ["metro", "Metro", ""]];
-let sort = { k: null, up: false };
-$("heads").innerHTML = COLS.map(([k, t, u]) => `<th scope="col" data-k="${k}"><button type="button">${t}<small>${u || "&nbsp;"}</small></button></th>`).join("");
-function rows() {
-  const list = [...CITIES];
-  if (sort.k) list.sort((a, b) => {
-    const x = a[sort.k], y = b[sort.k];
-    if (x === null || y === null) return (x === null) - (y === null);  // blanks always last
-    return (typeof x === "string" ? x.localeCompare(y) : x - y) * (sort.up ? 1 : -1);
-  });
-  const cell = (c, k, f) => c[k] === null ? `<td class="miss">No data</td>` : `<td${c.low.includes(k) ? ' class="low" title="Low confidence"' : ""}>${f(c[k])}</td>`;
-  $("rows").innerHTML = list.map(c => `<tr><td><a href="#/${c.id}">${c.name}</a></td>${cell(c, "pm25", one)}${cell(c, "green", one)}${cell(c, "roads", one)}${
-    cell(c, "cost", rupees)}${cell(c, "pax", v => v < 1 ? v.toFixed(2) : one(v))}<td>${c.metro ? "Yes" : "No"}</td></tr>`).join("");
-  $("heads").querySelectorAll("th").forEach(th => th.dataset.k === sort.k ? th.setAttribute("aria-sort", sort.up ? "ascending" : "descending") : th.removeAttribute("aria-sort"));
-}
-$("heads").addEventListener("click", e => {
-  const k = e.target.closest("th")?.dataset.k;
-  if (!k) return;
-  sort = { k, up: sort.k === k ? !sort.up : k === "name" };
-  rows();
-});
-
 paint();
-rows();
 show(true);
