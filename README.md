@@ -52,6 +52,14 @@ Map data © OpenStreetMap contributors (ODbL), via Overture Maps. Pune and Ahmed
 - City maps draw only metro lines found to be open in December 2026. Some stations on Pune's Line 3 were still closed, and only the ones named in news reports are left out.
 - Road density depends on how completely volunteers have mapped each city in OpenStreetMap.
 
+## Future scope
+
+This project is a dated snapshot. It does not update by itself when roads are extended, green cover is lost or new metro lines open. Possible next steps:
+
+- **Yearly refresh:** repeat the data collection with newer dates and map releases, and check metro openings again by hand.
+- **Change over time:** compare green cover, road density and PM2.5 across several years, using the same boundaries and method each year. For roads, new mapping in OpenStreetMap must be told apart from newly built roads.
+- **Automatic updates:** run the scripts on a schedule and refresh the dashboard.
+
 ## Setup (Windows)
 
 ```powershell
