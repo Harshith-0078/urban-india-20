@@ -64,6 +64,8 @@ This project is a dated snapshot. It does not update by itself when roads are ex
 - **Change over time:** compare green cover, road density and PM2.5 across several years, using the same boundaries and method each year. For roads, new mapping in OpenStreetMap must be told apart from newly built roads.
 - **Automatic updates:** run the scripts on a schedule and refresh the dashboard.
 
+The detailed plan, with a backend, database and new features, is in [FUTURE_SCOPE.md](FUTURE_SCOPE.md).
+
 ## How to run it again
 
 Run from the project folder, in this order:
