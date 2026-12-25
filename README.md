@@ -2,7 +2,7 @@
 
 A data-driven comparison of livability, infrastructure, environmental quality and affordability across 20 Indian cities.
 
-**Status:** Phase 5 of 6 complete (charts and city maps ready).
+**Status:** final phase. The [final report](reports/final_report.md) is ready; the Tableau dashboard is being built with [this guide](tableau/dashboard_guide.md).
 
 The 20 cities are a purposive sample, not an official ranking or a representative sample of urban India.
 
@@ -59,6 +59,20 @@ This project is a dated snapshot. It does not update by itself when roads are ex
 - **Yearly refresh:** repeat the data collection with newer dates and map releases, and check metro openings again by hand.
 - **Change over time:** compare green cover, road density and PM2.5 across several years, using the same boundaries and method each year. For roads, new mapping in OpenStreetMap must be told apart from newly built roads.
 - **Automatic updates:** run the scripts on a schedule and refresh the dashboard.
+
+## How to run it again
+
+Run from the project folder, in this order:
+
+| Step | Command or file | Result |
+| :--- | :--- | :--- |
+| 1. Collect | `notebooks/01_data_collection.ipynb` and `notebooks/green_cover_colab.ipynb` | `data/raw/` |
+| 2. Clean | `notebooks/02_data_cleaning.ipynb` | `data/processed/` |
+| 3. Analyse | `notebooks/03_exploratory_analysis.ipynb` | `visualisations/charts/` |
+| 4. Maps | `scripts/geo_pipeline.py maps` | `visualisations/city_maps/` |
+| 5. Dashboard file | `scripts/make_tableau_file.py` | `tableau/urban_india_20_tableau.csv` |
+
+The collected data is already saved, so steps 2, 3 and 5 work without step 1. Living cost and metro status were collected by hand.
 
 ## Setup (Windows)
 
