@@ -2,7 +2,7 @@
 
 A data-driven comparison of livability, infrastructure, environmental quality and affordability across 20 Indian cities.
 
-**Status:** Phase 2 of 6 (3-city pilot: Delhi, Bengaluru, Visakhapatnam). Green cover and cost of living are still being collected.
+**Status:** Phase 2 of 6 (3-city pilot: Delhi, Bengaluru, Visakhapatnam). Cost of living is still being collected.
 
 The 20 cities are a purposive sample, not an official ranking or a representative sample of urban India.
 
@@ -37,6 +37,7 @@ Map data © OpenStreetMap contributors (ODbL), via Overture Maps.
 
 - Visakhapatnam's PM2.5 comes from a single monitor, so it is a low-confidence value for the whole city.
 - Boundaries are administrative. Delhi is the whole National Capital Territory, which includes rural land; the others are municipal areas.
+- Green cover counts trees, grass and shrub, not crops. With crops included, Delhi rises from 13.8% to 39.6%, because its boundary contains farmland.
 - Road density depends on how completely volunteers have mapped each city in OpenStreetMap.
 
 ## Setup (Windows)

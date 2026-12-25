@@ -39,13 +39,13 @@ for r in read("road_density_osm.csv").itertuples():
         date_accessed="2026-12-24", method_or_boundary=f"Drivable public roads / area. {BOUNDARY}",
         confidence="medium", notes=f"{r.road_km} km over {r.area_sqkm} sq km. OSM completeness varies by city"))
 
-# Exported from Earth Engine by gee/green_cover_analysis.js
+# Calculated in Earth Engine by notebooks/green_cover_colab.ipynb
 for r in read("green_cover_dynamic_world.csv").itertuples():
     log.append(dict(
         city=r.city, indicator="green_cover_pct", value=round(r.green_cover_pct, 2), unit="%",
         reference_year=int(r.year), source_name="Dynamic World V1 (Google, WRI)",
         source_url="https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_DYNAMICWORLD_V1",
-        date_accessed="2026-12-24", method_or_boundary=f"Trees + grass + shrub, most common class in year. {BOUNDARY}",
+        date_accessed="2026-12-25", method_or_boundary=f"Trees + grass + shrub, most common class in year. {BOUNDARY}",
         confidence="high" if r.classified_pct_of_boundary > 95 else "low",
         notes=f"Trees only {r.trees_only_pct:.1f}%; with crops {r.green_plus_crops_pct:.1f}%"))
 
