@@ -2,7 +2,7 @@
 
 A data-driven comparison of livability, infrastructure, environmental quality and affordability across 20 Indian cities.
 
-**Status:** final phase. The [final report](reports/final_report.md) is ready; the Tableau dashboard is being built with [this guide](tableau/dashboard_guide.md).
+**Status:** final phase. The [final report](reports/final_report.md) is ready; the [Tableau dashboard](https://public.tableau.com/app/profile/antyakula.harshith/viz/urban-india-20/Dashboard1) is published and gets a last tidy-up ([how it was built](tableau/dashboard_guide.md)).
 
 The 20 cities are a purposive sample, not an official ranking or a representative sample of urban India.
 

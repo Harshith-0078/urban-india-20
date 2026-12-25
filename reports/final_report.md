@@ -2,7 +2,7 @@
 
 **A data-driven comparison of livability, infrastructure, environmental quality and affordability across 20 Indian cities**
 
-Data collected in December 2026.
+Data collected in December 2026. Interactive version: [Tableau Public dashboard](https://public.tableau.com/app/profile/antyakula.harshith/viz/urban-india-20/Dashboard1).
 
 ## 1. Summary
 

@@ -2,7 +2,9 @@
 
 One dashboard with a map, a chart comparing the cities and a scatter plot. Data file: `tableau/urban_india_20_tableau.csv`.
 
-Menu names can differ slightly between Tableau versions.
+Published dashboard: https://public.tableau.com/app/profile/antyakula.harshith/viz/urban-india-20/Dashboard1
+
+Menu names can differ slightly between Tableau versions. It can also be built in the browser: on public.tableau.com choose **Create > Web Authoring**, upload the data file and start at section 2. There is no Save As there; use **Publish**.
 
 ## 1. Install and connect
 
@@ -27,7 +29,7 @@ Menu names can differ slightly between Tableau versions.
 2. Drag **City** to **Rows**.
 3. Drag these to **Columns**, side by side: **PM25, Green cover, Road density, Living cost**. You get four sets of bars.
 4. On the Marks card named **All**, drag **Group** to **Color**, and the same five **About** fields to **Tooltip**.
-5. On the Marks card named **SUM(PM25)**, drag **PM25** to **Label**. Do the same on the other three cards with their own field.
+5. On the Marks card named **SUM(PM25)**, drag **PM25** to **Label**. Use this card, not **All**, or every bar shows four numbers. Do the same on the other three cards with their own field.
 6. Double-click each axis at the bottom and change its title:
    - `PM2.5 (µg/m³), lower is better`
    - `Green cover (% of city)`
@@ -61,6 +63,8 @@ Menu names can differ slightly between Tableau versions.
    | :--- | :--- |
    | City map (top) | Compare cities (full height) |
    | Green cover and PM2.5 (bottom) | |
+
+   To show all 20 cities without scrolling, click Compare cities, open its small arrow menu and choose **Fit > Entire View**.
 
 4. Tick **Show dashboard title** and set it to `Urban India 20: how 20 Indian cities compare`.
 5. Click the map, then the small funnel icon (**Use as Filter**). Clicking a city now filters the other charts. Click empty map space to reset.
