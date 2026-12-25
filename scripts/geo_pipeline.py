@@ -147,8 +147,8 @@ def roads(cities):
 # Order: ink, muted, paper, green, water, road, major road, metro, airport, sea, land, city boundary
 LIGHT = ("#1f1f1d", "#6b6a65", "#fcfcfb", "#a9d3a0", "#9cc7ea", "#c9c7c0", "#7d7b74", "#b5179e", "#d1480f",
          "#e3eff9", "#f3f2ee", "#1f1f1d")
-DARK = ("#f3f1ea", "#aab6d6", "#0b1a40", "#2c7d55", "#2f62ad", "#34497f", "#7f90bf", "#ff5148", "#ff9a3d",
-        "#0f2759", "#142856", "#e9b949")  # website
+DARK = ("#f1ecdf", "#b4bfd3", "#10203b", "#3c7a64", "#3f6c9f", "#3b5179", "#8a99b8", "#d4705f", "#dc9f60",
+        "#1b386680", "#2747788c", "#d6b06a")  # website
 
 
 def places(city, b):
@@ -323,7 +323,7 @@ def maps(cities, theme=LIGHT, web=None):
             wide, tall = np.ptp(ax.get_xlim()), np.ptp(ax.get_ylim())
             fig.set_size_inches(9 * min(1, wide / tall), 9 * min(1, tall / wide))
             ax.set_position([0, 0, 1, 1])
-            fig.savefig(Path(web) / f"{slug(city)}.webp", dpi=220, facecolor=PAPER, pil_kwargs=dict(quality=86, method=6))
+            fig.savefig(Path(web) / f"{slug(city)}.webp", dpi=220, transparent=True, pil_kwargs=dict(quality=86, method=6))
             plt.close(fig)
             continue
 

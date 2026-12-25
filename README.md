@@ -75,7 +75,7 @@ Run from the project folder, in this order:
 | 3. Analyse | `notebooks/03_exploratory_analysis.ipynb` | `visualisations/charts/` |
 | 4. Maps | `scripts/geo_pipeline.py maps` | `visualisations/city_maps/` |
 | 5. Dashboard file | `scripts/make_tableau_file.py` | `tableau/urban_india_20_tableau.csv` |
-| 6. Website | `scripts/build_website.py` | `docs/` |
+| 6. Website | `scripts/draw_landmarks.py`, then `scripts/build_website.py` | `docs/` |
 
 The collected data is already saved, so steps 2, 3 and 5 work without step 1. Living cost and metro status were collected by hand.
 

@@ -91,6 +91,6 @@ if __name__ == "__main__":
     # Mark each file with a short code of its contents, so browsers never mix a new page with old saved files
     page = DOCS / "index.html"
     stamp = lambda m: f'"{m[1]}?v={hashlib.md5((DOCS / m[1]).read_bytes()).hexdigest()[:8]}"'
-    html = re.sub(r'"(style\.css|data\.js|app\.js)(?:\?v=\w+)?"', stamp, page.read_text(encoding="utf-8"))
+    html = re.sub(r'"(style\.css|data\.js|art\.js|app\.js)(?:\?v=\w+)?"', stamp, page.read_text(encoding="utf-8"))
     page.write_text(html, encoding="utf-8")
     print(f"docs/data.js: {len(cities)} cities, {old.stat().st_size / 1024:.0f} KB; maps: {len(list((DOCS / 'maps').glob('*.webp')))}")

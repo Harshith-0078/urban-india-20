@@ -2,40 +2,53 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Urban India 20</title>
 <meta name="description" content="Air, green cover, roads, living cost, airports and metro in 20 Indian cities, with a map of each. Data as of 25-12-2026.">
-<meta name="theme-color" content="#0b1a40">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 31V15a11 11 0 0 1 22 0v16z' fill='%23eef1f4'/%3E%3Cpath d='M5 17v-2a11 11 0 0 1 22 0v2z' fill='%23f5c62e'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=fc98bd5d">
+<meta name="theme-color" content="#10203b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='3' width='20' height='16' rx='4' fill='%23dcb66b'/%3E%3Crect x='3' y='11' width='26' height='18' rx='5' fill='%23f3ead9'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=8deeb9c6">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></symbol><symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 10h16M10 10v10"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 7.8v.2"/></symbol><symbol id="i-pm25" viewBox="0 0 24 24"><path d="M3 9h11a2.8 2.8 0 1 0-2.7-3.6M3 13h15a2.8 2.8 0 1 1-2.7 3.6M3 17h7"/></symbol><symbol id="i-green" viewBox="0 0 24 24"><path d="M5 20c0-9 5-14 15-15 0 9-4 14-12 13M5 20c2-5 5-8 9-10"/></symbol><symbol id="i-roads" viewBox="0 0 24 24"><path d="M8 4L4 20M16 4l4 16M12 5v2.5M12 11v2.5M12 17v2.5"/></symbol><symbol id="i-cost" viewBox="0 0 24 24"><path d="M7 5h10M7 9.5h10M7 5h3.5a4.5 4.5 0 0 1 0 9H7l7 6"/></symbol><symbol id="i-pax" viewBox="0 0 24 24"><path d="M10.5 13.5L3 11l1.5-1.5 7.5.5 4.5-4.7c.9-.9 2.4-1.2 3-.7s.2 2.100-.7 3L14 12l.6 7.500L13 21z"/></symbol><symbol id="i-metro" viewBox="0 0 24 24"><rect x="6" y="3.500" width="12" height="13" rx="3.500"/><path d="M6 10.500h12M9.300 13.600v.1M14.700 13.600v.1M8.500 16.500L6.500 20.500M15.500 16.500l2 4"/></symbol><symbol id="i-edge" viewBox="0 0 24 24"><path d="M9 4.500L4 7v13l5-2.500 6 2.500 5-2.500v-13L15 7zM9 4.500v13M15 7v13"/></symbol><symbol id="i-left" viewBox="0 0 24 24"><path d="M14.500 5.500L8 12l6.500 6.500"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="M9.500 5.500L16 12l-6.500 6.500"/></symbol><symbol id="i-open" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol><symbol id="i-print" viewBox="0 0 24 24"><path d="M12 4v11M7.500 11l4.500 4.500 4.500-4.500M5 20h14"/></symbol></defs></svg>
+<svg id="lines" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+<div id="art" aria-hidden="true"></div>
+
 <header class="bar">
-  <a class="site" href="#compare"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 31V15a11 11 0 0 1 22 0v16z" fill="#eef1f4"/><path d="M5 17v-2a11 11 0 0 1 22 0v2z" fill="#f5c62e"/></svg>Urban India 20</a>
-  <p>Data as of 25-12-2026</p>
-  <nav aria-label="Main"><a href="#compare">Compare</a><a href="#dashboard">Tableau dashboard</a><a href="#about">About the data</a></nav>
+  <a class="site" href="#home">Urban India 20<span>Data as of 25-12-2026</span></a>
+  <nav class="dock" aria-label="Main">
+    <a href="#home"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>Home</a><a href="#compare"><svg class="icon" aria-hidden="true"><use href="#i-bars"/></svg>Compare</a><a href="#dashboard"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>Dashboard</a><a href="#about"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>About</a>
+  </nav>
 </header>
 
-<main id="home">
-  <section class="compare" id="compare">
+<main id="main">
+  <section class="home" id="home">
     <div class="land">
+      <div class="intro">
+        <h1>Get to know 20 Indian cities</h1>
+        <p>Choose a city to open its full map, with its air, green cover, roads, living cost and more.</p>
+        <ul class="groups" id="groups"></ul>
+      </div>
       <svg id="india" role="group" aria-label="Map of India with the 20 cities"></svg>
-      <ul class="groups" id="groups"></ul>
     </div>
-    <div class="board">
-      <div class="tabs" id="tabs" role="group" aria-label="What to compare"></div>
-      <div aria-live="polite"><h1 id="finding"></h1><p id="more"></p></div>
-      <div class="rows"><ol id="rows"></ol><div class="limit" id="limit" hidden><span>India's limit, 40</span></div></div>
-      <p class="hint">Choose a city, here or on the map, to open its full map. <span id="star">* means low confidence.</span></p>
+    <div class="wallet" id="preview"></div>
+  </section>
+
+  <section class="wide compare" id="compare">
+    <div>
+      <div aria-live="polite"><h2 id="finding"></h2><p id="more"></p></div>
+      <div class="tiles" id="tabs" role="group" aria-label="What to compare"></div>
+    </div>
+    <div class="panel">
+      <div class="rows" id="chart"><ol id="rows"></ol><div class="limit" id="limit" hidden><span>India's limit, 40</span></div></div>
+      <p class="hint">Choose a city to open its map. <span id="star">* means low confidence.</span></p>
     </div>
   </section>
 
-  <section class="dash" id="dashboard">
+  <section class="wide" id="dashboard">
     <div class="head">
-      <h2>Tableau dashboard</h2>
-      <p>Filter by group or metro, and hover over any mark for details.</p>
-      <button type="button" id="tint" aria-pressed="false">Show original colours</button>
-      <a href="https://public.tableau.com/app/profile/antyakula.harshith/viz/urban-india-20/Dashboard1">Open on Tableau Public</a>
+      <div><h2>Tableau dashboard</h2><p>Filter by group or metro, and hover over any mark for details.</p></div>
+      <div><button type="button" id="tint" aria-pressed="false">Show original colours</button><a href="https://public.tableau.com/app/profile/antyakula.harshith/viz/urban-india-20/Dashboard1">Open on Tableau Public</a></div>
     </div>
     <div class="frame" id="frame">
       <iframe title="Urban India 20 dashboard on Tableau Public" loading="lazy" allowfullscreen
@@ -43,29 +56,30 @@
     </div>
   </section>
 
-  <section class="about" id="about">
+  <section class="wide about" id="about">
     <div>
       <h2>About the data</h2>
       <p>This is a snapshot, as of 25-12-2026. It does not update by itself, and each source covers its own period.</p>
       <p>The 20 cities were chosen by hand. They are not a ranking and do not stand for all of urban India. The numbers show patterns, not causes.</p>
       <p><a href="https://github.com/Harshith-0078/urban-india-20/blob/main/reports/final_report.md">Read the full report</a><br><a href="https://github.com/Harshith-0078/urban-india-20">See the code and sources</a><br><a href="https://github.com/Harshith-0078/urban-india-20/blob/main/data/processed/urban_india_20_master.csv">Open the full table</a></p>
     </div>
-    <table>
-      <tr><th scope="row">PM2.5</th><td>Official CPCB monitors, from the OpenAQ archive. Fewer than 3 monitors in a city means low confidence.</td><td>Mar 2025 to Feb 2026</td></tr>
-      <tr><th scope="row">Green cover</th><td>Trees, grass and shrub seen by satellite (Dynamic World, by Google and World Resources Institute). Crops are not counted.</td><td>2025</td></tr>
-      <tr><th scope="row">Roads and maps</th><td>OpenStreetMap, through Overture Maps. Volunteers draw it, so some cities are mapped more fully than others.</td><td>16 Dec 2026</td></tr>
-      <tr><th scope="row">Living cost</th><td>Numbeo's estimate for one person, without rent, from prices sent in by users.</td><td>25 Dec 2026</td></tr>
-      <tr><th scope="row">Airport</th><td>Passengers counted by the Airports Authority of India.</td><td>Apr 2025 to Mar 2026</td></tr>
-      <tr><th scope="row">Metro</th><td>PIB, PM India and news reports. Running means it carries passengers.</td><td>Dec 2026</td></tr>
-      <tr><th scope="row">Boundaries</th><td>One per city. Delhi is the whole territory, Surat is a 12 km circle because no open boundary was found, and Indore covers only the older city.</td><td>Dec 2026</td></tr>
-    </table>
+    <ul class="panel sources">
+      <li><svg class="icon" aria-hidden="true"><use href="#i-pm25"/></svg><b>PM2.5</b><time>Mar 2025 to Feb 2026</time><p>Official CPCB monitors, from the OpenAQ archive. Fewer than 3 monitors in a city means low confidence.</p></li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-green"/></svg><b>Green cover</b><time>2025</time><p>Trees, grass and shrub seen by satellite (Dynamic World, by Google and World Resources Institute). Crops are not counted.</p></li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-roads"/></svg><b>Roads and maps</b><time>16 Dec 2026</time><p>OpenStreetMap, through Overture Maps. Volunteers draw it, so some cities are mapped more fully than others.</p></li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-cost"/></svg><b>Living cost</b><time>25 Dec 2026</time><p>Numbeo's estimate for one person, without rent, from prices sent in by users.</p></li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-pax"/></svg><b>Airport</b><time>Apr 2025 to Mar 2026</time><p>Passengers counted by the Airports Authority of India.</p></li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-metro"/></svg><b>Metro</b><time>Dec 2026</time><p>PIB, PM India and news reports. Running means it carries passengers.</p></li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-edge"/></svg><b>Boundaries</b><time>Dec 2026</time><p>One per city. Delhi is the whole territory, Surat is a 12 km circle because no open boundary was found, and Indore covers only the older city.</p></li>
+    </ul>
   </section>
-  <footer>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL), via Overture Maps. Outline of India, and Pune and Ahmedabad boundaries: <a href="https://github.com/datameet">DataMeet</a> (CC0, CC BY-SA 2.5 India). Typeface: Anek by Ek Type.</footer>
+  <footer>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL), via Overture Maps. Outline of India, and Pune and Ahmedabad boundaries: <a href="https://github.com/datameet">DataMeet</a> (CC0, CC BY-SA 2.5 India). The gold drawings are simplified and not to scale. Typeface: Noto Sans.</footer>
 </main>
 
 <main id="view" hidden></main>
 <noscript><p>This page needs JavaScript. The maps and numbers are also on GitHub.</p></noscript>
 <script src="data.js?v=2df35022"></script>
-<script src="app.js?v=d4c27a68"></script>
+<script src="art.js?v=65aa368a"></script>
+<script src="app.js?v=fc23997e"></script>
 </body>
 </html>
