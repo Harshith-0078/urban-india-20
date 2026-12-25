@@ -1,53 +1,153 @@
-city,location_id,station,valid_days,worst_quarter_pct,pm25_mean,used
-Bengaluru,5548,"BTM Layout, Bengaluru - CPCB-3379546",220,48,30.4,False
-Bengaluru,5574,"City Railway Station, Bengaluru - KSPCB-3379548",0,0,,False
-Bengaluru,5607,"Peenya, Bengaluru - CPCB-3379547",279,60,22.8,True
-Bengaluru,5644,"Sanegurava Halli, Bengaluru - KSPCB-3379549",0,0,,False
-Bengaluru,6973,"Jayanagar 5th Block, Bengaluru - KSPCB-3379535",296,76,30.2,True
-Bengaluru,6974,"Bapuji Nagar, Bengaluru - KSPCB-3379532",263,42,27.1,False
-Bengaluru,6975,"Silk Board, Bengaluru - KSPCB-3379537",287,73,30.9,True
-Bengaluru,6983,"Hombegowda Nagar, Bengaluru - KSPCB-3379534",320,78,18.7,True
-Bengaluru,6984,"Hebbal, Bengaluru - KSPCB-3379533",311,81,25.7,True
-Bengaluru,3409312,"BWSSB Kadabesanahalli, Bengaluru - CPCB-6069431",77,0,55.8,False
-Bengaluru,3409385,"RVCE-Mailasandra, Bengaluru - KSPCB-3379807",287,74,49.6,True
-Bengaluru,3409388,"Kasturi Nagar, Bengaluru - KSPCB-3379810",215,44,32.3,False
-Bengaluru,3409393,"Shivapura_Peenya, Bengaluru - KSPCB-3379815",280,68,36.8,True
-Visakhapatnam,5628,"GVM Corporation, Visakhapatnam - APPCB-3379558",315,76,51.7,True
-Delhi,17,"R K Puram, Delhi - DPCC-3379481",319,80,108.4,True
-Delhi,50,"Punjabi Bagh, Delhi - DPCC-3379482",309,80,105.6,True
-Delhi,235,"Anand Vihar, New Delhi - DPCC-3379575",328,81,117.5,True
-Delhi,5404,"Pusa, Delhi - IMD-3379470",267,62,84.3,False
-Delhi,5541,"Burari Crossing, New Delhi - IMD-3379467",287,70,98.3,True
-Delhi,5570,"Aya Nagar, New Delhi - IMD-3379471",283,46,77.5,False
-Delhi,5586,"Sirifort, Delhi - CPCB-3379479",327,81,100.3,True
-Delhi,5610,"North Campus, DU, Delhi - IMD-3379468",305,76,94.2,True
-Delhi,5613,"ITO, New Delhi - CPCB-3379477",313,78,101.0,True
-Delhi,5622,"NSIT Dwarka, Delhi - CPCB-3379476",325,81,77.7,True
-Delhi,5626,"DTU, New Delhi - CPCB-3379478",318,81,85.8,True
-Delhi,5627,"CRRI Mathura Road, New Delhi - IMD-3379466",316,77,87.2,True
-Delhi,5630,"Shadipur, Delhi - CPCB-3379474",325,79,93.3,True
-Delhi,5634,"Lodhi Road, New Delhi - IMD-3379472",251,53,83.7,False
-Delhi,5650,"IGI Airport (T3), Delhi - IMD-3379469",273,45,78.5,False
-Delhi,6356,"Pusa, Delhi - DPCC-3379541",328,82,89.7,True
-Delhi,6358,"Mandir Marg, New Delhi - DPCC-3379480",312,77,79.9,True
-Delhi,6359,"IHBAS, Dilshad Garden,New Delhi - CPCB-3379475",329,80,79.6,True
-Delhi,6929,"Major Dhyan Chand National Stadium, Delhi - DPCC-3379510",327,81,85.5,True
-Delhi,6932,"Alipur, Delhi - DPCC-3379585",324,80,98.4,True
-Delhi,6934,"Dr. Karni Singh Shooting Range, Delhi - DPCC-3379506",324,80,91.4,True
-Delhi,6938,"Vivek Vihar, Delhi - DPCC-3379520",315,78,110.4,True
-Delhi,6957,"Jawaharlal Nehru Stadium, Delhi - DPCC-3379509",319,82,86.8,True
-Delhi,6960,"Patparganj, Delhi - DPCC-3379516",325,82,99.7,True
-Delhi,8235,"Jahangirpuri, Delhi - DPCC-3379508",327,80,127.4,True
-Delhi,8239,"Okhla Phase-2, Delhi - DPCC-3379513",321,81,94.1,True
-Delhi,8365,"Nehru Nagar, Delhi - DPCC-3379514",335,82,108.5,True
-Delhi,8472,"Bawana, Delhi - DPCC-3379538",334,81,118.8,True
-Delhi,8475,"Sonia Vihar, Delhi - DPCC-3379517",326,82,100.7,True
-Delhi,8915,"Wazirpur, Delhi - DPCC-3379519",328,81,121.6,True
-Delhi,8917,"Ashok Vihar, Delhi - DPCC-3379505",331,81,109.9,True
-Delhi,10484,"Sri Aurobindo Marg, Delhi - DPCC-3379540",310,79,75.0,True
-Delhi,10485,"Narela, Delhi - DPCC-3379511",330,79,105.9,True
-Delhi,10486,"Mundka, Delhi - DPCC-3379539",321,76,112.4,True
-Delhi,10488,"Najafgarh, Delhi - DPCC-3379512",324,81,76.2,True
-Delhi,10831,"Rohini, Delhi - DPCC-3379515",330,81,113.2,True
-Delhi,11603,"Chandni Chowk, Delhi - IITM-3379665",278,69,107.2,True
-Delhi,11607,"Lodhi Road, Delhi - IITM-3379667",247,27,71.9,False
+city,location_id,station,valid_days,worst_quarter_pct,pm25_mean,used,stuck_hours_removed
+Delhi,17,"R K Puram, Delhi - DPCC-3379481",319,80,108.4,True,0.0
+Delhi,50,"Punjabi Bagh, Delhi - DPCC-3379482",309,80,105.6,True,0.0
+Delhi,235,"Anand Vihar, New Delhi - DPCC-3379575",328,81,117.5,True,0.0
+Delhi,5404,"Pusa, Delhi - IMD-3379470",267,62,84.3,False,0.0
+Delhi,5541,"Burari Crossing, New Delhi - IMD-3379467",287,70,98.3,True,0.0
+Delhi,5570,"Aya Nagar, New Delhi - IMD-3379471",283,46,77.5,False,0.0
+Delhi,5586,"Sirifort, Delhi - CPCB-3379479",327,81,100.3,True,0.0
+Delhi,5610,"North Campus, DU, Delhi - IMD-3379468",305,76,94.2,True,0.0
+Delhi,5613,"ITO, New Delhi - CPCB-3379477",312,78,101.0,True,6.0
+Delhi,5622,"NSIT Dwarka, Delhi - CPCB-3379476",323,81,77.7,True,37.0
+Delhi,5626,"DTU, New Delhi - CPCB-3379478",317,81,85.9,True,28.0
+Delhi,5627,"CRRI Mathura Road, New Delhi - IMD-3379466",316,77,87.1,True,1.0
+Delhi,5630,"Shadipur, Delhi - CPCB-3379474",321,77,92.9,True,67.0
+Delhi,5634,"Lodhi Road, New Delhi - IMD-3379472",251,53,83.7,False,0.0
+Delhi,5650,"IGI Airport (T3), Delhi - IMD-3379469",273,45,78.5,False,0.0
+Delhi,6356,"Pusa, Delhi - DPCC-3379541",328,82,89.5,True,2.0
+Delhi,6358,"Mandir Marg, New Delhi - DPCC-3379480",312,77,79.9,True,0.0
+Delhi,6359,"IHBAS, Dilshad Garden,New Delhi - CPCB-3379475",328,80,79.6,True,20.0
+Delhi,6929,"Major Dhyan Chand National Stadium, Delhi - DPCC-3379510",327,81,85.5,True,1.0
+Delhi,6931,"Dwarka-Sector 8, Delhi - DPCC -3379507",326,81,99.8,True,0.0
+Delhi,6932,"Alipur, Delhi - DPCC-3379585",320,80,97.3,True,50.0
+Delhi,6934,"Dr. Karni Singh Shooting Range, Delhi - DPCC-3379506",323,79,90.9,True,8.0
+Delhi,6938,"Vivek Vihar, Delhi - DPCC-3379520",315,78,110.4,True,0.0
+Delhi,6957,"Jawaharlal Nehru Stadium, Delhi - DPCC-3379509",319,82,86.8,True,0.0
+Delhi,6960,"Patparganj, Delhi - DPCC-3379516",325,82,99.7,True,0.0
+Delhi,8235,"Jahangirpuri, Delhi - DPCC-3379508",327,80,127.4,True,0.0
+Delhi,8239,"Okhla Phase-2, Delhi - DPCC-3379513",319,81,94.4,True,25.0
+Delhi,8365,"Nehru Nagar, Delhi - DPCC-3379514",335,82,108.5,True,0.0
+Delhi,8472,"Bawana, Delhi - DPCC-3379538",334,81,118.8,True,1.0
+Delhi,8475,"Sonia Vihar, Delhi - DPCC-3379517",326,82,100.7,True,0.0
+Delhi,8915,"Wazirpur, Delhi - DPCC-3379519",328,81,121.6,True,0.0
+Delhi,8917,"Ashok Vihar, Delhi - DPCC-3379505",329,81,110.0,True,23.0
+Delhi,10484,"Sri Aurobindo Marg, Delhi - DPCC-3379540",310,79,75.0,True,0.0
+Delhi,10485,"Narela, Delhi - DPCC-3379511",330,79,105.9,True,0.0
+Delhi,10486,"Mundka, Delhi - DPCC-3379539",321,76,112.4,True,0.0
+Delhi,10488,"Najafgarh, Delhi - DPCC-3379512",324,81,76.2,True,0.0
+Delhi,10831,"Rohini, Delhi - DPCC-3379515",328,79,110.6,True,41.0
+Delhi,11603,"Chandni Chowk, Delhi - IITM-3379665",277,69,107.4,True,9.0
+Delhi,11607,"Lodhi Road, Delhi - IITM-3379667",239,27,71.6,False,111.0
+Mumbai,6927,"Colaba, Mumbai - MPCB-3379614",232,48,26.5,False,1384.0
+Mumbai,6945,"Kurla, Mumbai - MPCB-3379603",259,58,42.4,False,421.0
+Mumbai,6948,"Chhatrapati Shivaji Intl. Airport (T2), Mumbai - MPCB-3379606",256,48,33.2,False,557.0
+Mumbai,6956,"Powai, Mumbai - MPCB-3379610",262,63,56.4,False,302.0
+Mumbai,6959,"Siddharth Nagar-Worli, Mumbai - IITM-3379674",292,70,34.4,True,1.0
+Mumbai,6965,"Borivali East, Mumbai - MPCB-3397958",242,59,25.2,False,286.0
+Mumbai,6967,"Sion, Mumbai - MPCB-3385877",232,53,45.8,False,480.0
+Mumbai,6987,"Vile Parle West, Mumbai - MPCB-3379605",232,54,32.9,False,73.0
+Mumbai,11600,"Mazgaon, Mumbai - IITM-3379666",289,75,38.8,True,0.0
+Mumbai,11605,"Navy Nagar-Colaba, Mumbai - IITM-3379670",324,81,45.3,True,0.0
+Mumbai,11606,"Borivali East, Mumbai - IITM-3379672",316,81,37.0,True,0.0
+Mumbai,11611,"Malad West, Mumbai - IITM-3379673",324,80,30.8,True,42.0
+Mumbai,12024,"Chakala-Andheri East, Mumbai - IITM-3379671",298,63,39.2,True,20.0
+Mumbai,12039,"Khindipada-Bhandup West, Mumbai - IITM-3379669",63,0,24.6,False,63.0
+Mumbai,12040,"Mulund West, Mumbai - MPCB-3379680",265,63,34.7,False,146.0
+Mumbai,12044,"Kandivali East, Mumbai - MPCB-3379679",253,47,40.6,False,422.0
+Mumbai,3409323,"Worli, Mumbai - MPCB-3379612",215,29,41.8,False,144.0
+Mumbai,3409328,"Bandra Kurla Complex, Mumbai - IITM-3961029",197,30,39.4,False,0.0
+Mumbai,3409329,"Deonar, Mumbai - IITM-3379668",254,41,40.2,False,88.0
+Mumbai,3409479,"Mindspace-Malad West, Mumbai - MPCB-3379895",324,81,32.1,True,9.0
+Mumbai,3409482,"Bandra Kurla Complex, Mumbai - MPCB-3379898",313,76,40.3,True,0.0
+Mumbai,3409483,"Chembur, Mumbai - MPCB-3379899",300,76,34.4,True,0.0
+Mumbai,3409486,"Kherwadi_Bandra East, Mumbai - MPCB-3379902",322,76,36.7,True,0.0
+Mumbai,3409510,"Byculla, Mumbai - BMC-3379920",292,64,31.0,True,53.0
+Mumbai,3409511,"Shivaji Nagar, Mumbai - BMC-3379921",297,71,43.6,True,0.0
+Mumbai,3409512,"Kandivali West, Mumbai - BMC-3379922",268,49,24.8,False,56.0
+Mumbai,3409513,"Sewri, Mumbai - BMC-3379923",169,37,22.0,False,115.0
+Mumbai,3409514,"Ghatkopar, Mumbai - BMC-3379924",294,71,30.4,True,218.0
+Bengaluru,5548,"BTM Layout, Bengaluru - CPCB-3379546",220,48,30.4,False,0.0
+Bengaluru,5574,"City Railway Station, Bengaluru - KSPCB-3379548",0,0,,False,0.0
+Bengaluru,5607,"Peenya, Bengaluru - CPCB-3379547",272,59,22.7,False,109.0
+Bengaluru,5644,"Sanegurava Halli, Bengaluru - KSPCB-3379549",0,0,,False,0.0
+Bengaluru,6973,"Jayanagar 5th Block, Bengaluru - KSPCB-3379535",296,76,30.2,True,0.0
+Bengaluru,6974,"Bapuji Nagar, Bengaluru - KSPCB-3379532",263,42,27.1,False,0.0
+Bengaluru,6975,"Silk Board, Bengaluru - KSPCB-3379537",287,73,30.9,True,0.0
+Bengaluru,6983,"Hombegowda Nagar, Bengaluru - KSPCB-3379534",320,78,18.7,True,31.0
+Bengaluru,6984,"Hebbal, Bengaluru - KSPCB-3379533",310,81,25.8,True,14.0
+Bengaluru,3409312,"BWSSB Kadabesanahalli, Bengaluru - CPCB-6069431",77,0,55.8,False,0.0
+Bengaluru,3409385,"RVCE-Mailasandra, Bengaluru - KSPCB-3379807",241,27,53.4,False,1026.0
+Bengaluru,3409388,"Kasturi Nagar, Bengaluru - KSPCB-3379810",206,44,32.8,False,210.0
+Bengaluru,3409393,"Shivapura_Peenya, Bengaluru - KSPCB-3379815",260,63,37.7,False,435.0
+Chennai,2586,"Manali, Chennai - CPCB-3379580",284,68,33.2,True,44.0
+Chennai,5655,"Velachery Res. Area, Chennai - CPCB-3379566",255,48,30.8,False,676.0
+Chennai,10780,"Manali Village, Chennai - TNPCB-3379598",319,73,34.2,True,0.0
+Chennai,11578,"Royapuram, Chennai - TNPCB-3379658",268,54,27.1,False,1.0
+Chennai,11579,"Kodungaiyur, Chennai - TNPCB-3379659",294,72,35.9,True,6.0
+Chennai,11581,"Arumbakkam, Chennai - TNPCB-3379655",222,11,42.5,False,0.0
+Chennai,12046,"Perungudi, Chennai - TNPCB-3379657",315,77,33.8,True,8.0
+Chennai,3409352,"Gandhi Nagar_Ennore, Chennai - TNPCB-6066020",29,0,37.0,False,13.0
+Hyderabad,407,"Zoo Park, Hyderabad - TSPCB-3379572",299,76,51.4,True,9.0
+Hyderabad,5623,"Central University, Hyderabad - TSPCB-3383723",257,67,25.5,False,6.0
+Hyderabad,5645,"ICRISAT Patancheru, Hyderabad - TSPCB-3379552",312,67,39.0,True,0.0
+Hyderabad,5647,"Sanathnagar, Hyderabad - TSPCB-3383734",313,76,33.8,True,65.0
+Hyderabad,344103,"ECIL Kapra, Hyderabad - TSPCB-3379750",308,77,32.6,True,107.0
+Hyderabad,344140,"Somajiguda, Hyderabad - TSPCB-3379752",289,73,50.9,True,42.0
+Hyderabad,344142,"Nacharam_TSIIC IALA, Hyderabad - TSPCB-3379754",275,66,31.0,True,0.0
+Hyderabad,346257,"Ramachandrapuram, Hyderabad - TSPCB-3383923",253,55,26.6,False,0.0
+Hyderabad,352465,"New Malakpet, Hyderabad - TSPCB-3379749",300,78,32.3,True,41.0
+Kolkata,6950,"Jadavpur, Kolkata - WBPCB-3379609",334,81,62.2,True,0.0
+Kolkata,10633,"Victoria, Kolkata - WBPCB-3379583",314,77,59.4,True,72.0
+Kolkata,10904,"Rabindra Sarobar, Kolkata - WBPCB-3379619",333,81,33.4,True,0.0
+Kolkata,10918,"Ballygunge, Kolkata - WBPCB-3379624",279,59,50.3,True,0.0
+Kolkata,3409320,"Rabindra Bharati University, Kolkata - WBPCB-3379570",332,81,44.2,True,0.0
+Pune,5661,"Karve Road Pune, Pune - MPCB-3379567",0,0,,False,1640.0
+Pune,11609,"Mhada Colony, Pune - IITM-3379675",301,72,54.4,True,0.0
+Pune,11613,"Revenue Colony-Shivajinagar, Pune - IITM-3379678",271,64,77.3,False,35.0
+Pune,60658,"Hadapsar, Pune - IITM-3379676",159,0,79.3,False,255.0
+Pune,3409438,"Katraj Dairy, Pune - MPCB-3392223",279,74,29.3,True,47.0
+Pune,3409439,"Savitribai Phule Pune University, Pune - MPCB-3379856",138,3,23.0,False,0.0
+Pune,3409526,"Panchawati_Pashan, Pune - IITM-3379935",321,80,33.7,True,0.0
+Pune,3410005,"Dhankawadi, Pune - IITM-3379940",135,24,42.1,False,273.0
+Ahmedabad,5631,"Maninagar, Ahmedabad - GPCB-3379582",304,78,41.0,True,2.0
+Ahmedabad,6942,"Phase-4 GIDC, Vatva - GPCB-3379591",294,69,49.3,True,317.0
+Ahmedabad,227533,"Rakhial, Ahmedabad - IITM-3379687",315,80,48.5,True,15.0
+Ahmedabad,227534,"Gyaspur, Ahmedabad - IITM-3379686",316,77,57.4,True,176.0
+Ahmedabad,227536,"Chandkheda, Ahmedabad - IITM-3379689",317,77,42.9,True,48.0
+Ahmedabad,228298,"Sardar Vallabhbhai Patel Stadium, Ahmedabad - IITM-3379685",161,0,37.4,False,0.0
+Ahmedabad,228300,"SAC ISRO Satellite, Ahmedabad - IITM-3379691",322,81,42.9,True,22.0
+Ahmedabad,301387,"Raikhad, Ahmedabad - IITM-3379688",286,63,51.6,True,7.0
+Surat,3409371,"Science Center, Surat - SMC-3379793",293,74,41.8,True,4.0
+Jaipur,5612,"Shastri Nagar, Jaipur - RSPCB-3379491",317,77,57.9,True,1.0
+Jaipur,5633,"Police Commissionerate, Jaipur - RSPCB-3379483",309,73,50.5,True,39.0
+Jaipur,5635,"Adarsh Nagar, Jaipur - RSPCB-3379488",323,81,52.7,True,0.0
+Jaipur,3409430,"Mansarovar Sector-12, Jaipur - RSPCB-3379850",322,80,49.5,True,0.0
+Jaipur,3409432,"Sector-2 Murlipura, Jaipur - RSPCB-3379852",315,80,46.9,True,6.0
+Lucknow,2456,"Talkatora District Industries Center, Lucknow - CPCB-3379571",324,81,63.2,True,0.0
+Lucknow,5659,"Lalbagh, Lucknow - CPCB-3379565",307,81,65.7,True,0.0
+Lucknow,7140,"Gomti Nagar, Lucknow - UPPCB-3379621",331,79,54.1,True,0.0
+Lucknow,227386,"B R Ambedkar University, Lucknow - UPPCB-3379696",315,76,63.5,True,0.0
+Lucknow,229404,"Kukrail Picnic Spot-1, Lucknow - UPPCB-3379697",303,75,31.6,True,1.0
+Lucknow,3409318,"Central School, Lucknow - CPCB-3379560",328,78,63.1,True,6.0
+Indore,7292,"Chhoti Gwaltoli, Indore - MPPCB-3379626",326,81,48.3,True,0.0
+Indore,3409414,"Vijay Nagar Scheme-78, Indore - Glenmark-3379835",121,0,31.0,False,0.0
+Indore,3409498,"Residency Area, Indore - IMC-3379910",259,62,32.4,False,0.0
+Indore,3409499,"Regional Park, Indore - MPPCB-3379911",255,60,30.3,False,0.0
+Indore,3409500,"Maguda Nagar, Indore - IMC-4058170",53,0,41.1,False,348.0
+Indore,3409501,"Airport Area, Indore - IMC-3379912",291,76,32.7,True,0.0
+Nagpur,5621,"Opp GPO Civil Lines, Nagpur - MPCB-3379577",326,82,44.1,True,0.0
+Nagpur,3409464,"Ambazari, Nagpur - MPCB-3379880",329,78,45.5,True,0.0
+Nagpur,3409465,"Ram Nagar, Nagpur - MPCB-3379881",330,80,47.3,True,0.0
+Nagpur,3409468,"Mahal, Nagpur - MPCB-3379884",320,78,50.0,True,27.0
+Coimbatore,8914,"SIDCO Kurichi, Coimbatore - TNPCB-3379599",297,73,33.2,True,43.0
+Coimbatore,358457,"PSG College of Arts and Science, Coimbatore - TNPCB-3379773",0,0,,False,46.0
+Visakhapatnam,5628,"GVM Corporation, Visakhapatnam - APPCB-3379558",315,76,51.7,True,0.0
+Bhubaneswar,3409505,"Lingraj Mandir, Bhubaneswar - OSPCB-3379915",324,76,49.0,True,0.0
+Bhubaneswar,3409508,"Patia, Bhubaneswar - OSPCB-3379918",317,80,40.8,True,0.0
+Vijayawada,3409492,"HB Colony, Vijayawada - APPCB-3379905",298,73,39.7,True,130.0
+Vijayawada,3409493,"Rajiv Gandhi Park, Vijayawada - APPCB-3379906",242,17,38.3,False,41.0
+Vijayawada,3409518,"Rajiv Nagar, Vijayawada - APPCB-3379928",193,2,41.4,False,55.0
+Mysuru,7289,"Hebbal 1st Stage, Mysuru - KSPCB-3382758",102,5,27.0,False,7.0
+Bhopal,10913,"T T Nagar, Bhopal - MPPCB-3379625",313,80,40.3,True,0.0
+Bhopal,361378,"Paryavaran Parisar, Bhopal - MPPCB-3379782",327,81,43.5,True,6.0
+Bhopal,3409413,"Idgah Hills, Bhopal - MPPCB-3379834",300,76,39.3,True,7.0

@@ -69,27 +69,31 @@ def tile_areas(tile):
             time.sleep(2 ** attempt * 3)  # busy or rate limited: wait and retry
 
 
-def green_cover(cities):
-    rows = []
-    for city in cities:
+def green_cover(cities=None):
+    """Calculate the given cities, or every city that has no result yet.
+
+    Saves after each city, so running it again continues where it stopped.
+    """
+    table = pd.read_csv(OUT) if OUT.exists() else pd.DataFrame({"city": []})
+    if not cities:
+        every = pd.read_csv(ROOT / "data/raw/cities.csv").city
+        cities = [c for c in every if c not in set(table.city)]
+    for number, city in enumerate(cities, 1):
         b = gpd.read_file(ROOT / f"data/raw/boundaries/{city.lower()}.geojson")
         parts = list(tiles(b.geometry.iloc[0]))
-        print(f"{city}: {len(parts)} tiles ...", end=" ", flush=True)
+        print(f"[{number} of {len(cities)}] {city}: {len(parts)} tiles ...", end=" ", flush=True)
         with ThreadPoolExecutor(8) as pool:
             km2 = pd.DataFrame(list(pool.map(tile_areas, parts)))[CLASSES].fillna(0).sum()
         total, green = km2.sum(), km2[GREEN].sum()
         boundary = b.to_crs(b.estimate_utm_crs()).area.iloc[0] / 1e6
-        rows.append({"city": city, "year": YEAR, "green_cover_pct": 100 * green / total,
-                     "trees_only_pct": 100 * km2.trees / total,
-                     "green_plus_crops_pct": 100 * (green + km2.crops) / total,
-                     "boundary_sqkm": boundary, "classified_pct_of_boundary": 100 * total / boundary,
-                     **km2.to_dict()})
-        print(f"green cover {rows[-1]['green_cover_pct']:.1f}%")
-    new = pd.DataFrame(rows)
-    if OUT.exists():
-        old = pd.read_csv(OUT)
-        new = pd.concat([old[~old.city.isin(new.city)], new])
-    new.round(4).to_csv(OUT, index=False)
+        row = {"city": city, "year": YEAR, "green_cover_pct": 100 * green / total,
+               "trees_only_pct": 100 * km2.trees / total,
+               "green_plus_crops_pct": 100 * (green + km2.crops) / total,
+               "boundary_sqkm": boundary, "classified_pct_of_boundary": 100 * total / boundary,
+               **km2.to_dict()}
+        table = pd.concat([table[table.city != city], pd.DataFrame([row]).round(4)])
+        table.to_csv(OUT, index=False)
+        print(f"green cover {row['green_cover_pct']:.1f}%", flush=True)
     print("\n===== COPY EVERYTHING BELOW THIS LINE TO CLAUDE =====")
     print(OUT.read_text())
 

@@ -32,13 +32,13 @@ ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "data/raw/city_geo_config.csv"
 BOUNDARIES = ROOT / "data/raw/boundaries"
 ROADS_CSV = ROOT / "data/raw/road_density_osm.csv"
-INDICATORS = ROOT / "data/raw/pilot_indicators.csv"
+INDICATORS = ROOT / "data/raw/all_indicators.csv"
 MAPS = ROOT / "visualisations/city_maps"
 
 ox.settings.use_cache = True
 ox.settings.cache_folder = str(ROOT / "cache")
 
-FALLBACK_RADIUS_M = 15_000
+FALLBACK_RADIUS_M = 12_000  # about the official area of Surat, the only city that needs it
 MAJOR = ["motorway", "trunk", "primary", "secondary"]
 DRIVABLE = MAJOR + ["tertiary", "residential", "living_street", "unclassified"]
 
@@ -70,9 +70,15 @@ def boundaries(cities):
     for city in cities:
         row = cfg.loc[city]
         if row.osm_id:
-            place = ox.geocode_to_gdf(row.osm_id, by_osmid=True)
-            geom, method = polygons_only(place.geometry.iloc[0]), f"OSM {row.osm_id}"
+            place = ox.geocode_to_gdf(row.osm_id.split("|"), by_osmid=True)
+            geom, method = polygons_only(place.union_all()), f"OSM {row.osm_id.replace('|', ', ')}"
             name = place["display_name"].iloc[0]
+        elif row.boundary_url:  # municipal ward map: join the wards, close hairline gaps
+            wards = gpd.read_file(row.boundary_url).set_crs(4326, allow_override=True)
+            wards = wards.to_crs(wards.estimate_utm_crs()).make_valid()
+            joined = wards.buffer(5).union_all().buffer(-5)
+            geom = polygons_only(gpd.GeoSeries([joined], crs=wards.crs).to_crs(4326).iloc[0])
+            method, name = "DataMeet municipal wards (CC BY-SA 2.5 IN)", city
         else:  # documented fallback: a circle around the city centre
             point = gpd.GeoSeries([Point(float(row.center_lon), float(row.center_lat))], crs=4326)
             utm = point.estimate_utm_crs()
