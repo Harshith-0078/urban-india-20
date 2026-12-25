@@ -2,7 +2,7 @@
 
 A data-driven comparison of livability, infrastructure, environmental quality and affordability across 20 Indian cities.
 
-**Status:** Phase 3 of 6 in progress (all 20 cities; green cover still to run for 17).
+**Status:** Phase 3 of 6 complete (raw data collected for all 20 cities).
 
 The 20 cities are a purposive sample, not an official ranking or a representative sample of urban India.
 
@@ -43,7 +43,8 @@ Map data © OpenStreetMap contributors (ODbL), via Overture Maps. Pune and Ahmed
 - `metro_operational` says only whether a metro carries passengers, not how useful it is. Bhopal's counts as 1 with about 329 passengers a day.
 - Visakhapatnam has no living cost value, because Numbeo published no estimate for it on 25 December 2026. It is left blank, not estimated.
 - Living costs are crowd-sourced Numbeo estimates and leave out rent, which differs a lot between cities.
-- Green cover counts trees, grass and shrub, not crops. With crops included, Delhi rises from 13.8% to 39.6%, because its boundary contains farmland.
+- Green cover counts trees, grass and shrub, not crops. With crops included, Delhi rises from 13.8% to 39.6%, because its boundary contains farmland. Surat rises from 12.2% to 41.5%.
+- Each 10 m pixel gets one class, so trees between houses are often counted as built-up. This can understate green cover in leafy, low-rise cities; Kochi (5.9%) may be an example.
 - Road density depends on how completely volunteers have mapped each city in OpenStreetMap.
 
 ## Setup (Windows)

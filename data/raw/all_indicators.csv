@@ -1,21 +1,21 @@
 city,state,tier_group,pm25_ug_m3,green_cover_pct,road_density_km_sqkm,metro_operational,airport_operational,cost_of_living_index
 Delhi,Delhi (NCT),Metropolitan,98.7,13.76,13.589,1.0,1.0,34492.6
-Mumbai,Maharashtra,Metropolitan,36.5,,11.11,1.0,1.0,38640.9
+Mumbai,Maharashtra,Metropolitan,36.5,33.04,11.11,1.0,1.0,38640.9
 Bengaluru,Karnataka,Metropolitan,26.4,10.74,19.588,1.0,1.0,36773.5
-Chennai,Tamil Nadu,Metropolitan,34.3,,16.387,1.0,1.0,32001.3
-Hyderabad,Telangana,Metropolitan,38.7,,19.732,1.0,1.0,34232.1
-Kolkata,West Bengal,Metropolitan,49.9,,18.184,1.0,1.0,32503.5
-Pune,Maharashtra,Metropolitan,39.1,,10.204,1.0,1.0,36468.9
-Ahmedabad,Gujarat,Growth Hub,47.7,,14.187,1.0,1.0,34991.7
-Surat,Gujarat,Growth Hub,41.8,,10.961,0.0,1.0,30878.0
-Jaipur,Rajasthan,Growth Hub,51.5,,17.847,1.0,1.0,32386.6
-Lucknow,Uttar Pradesh,Growth Hub,56.9,,15.053,1.0,1.0,29648.5
-Indore,Madhya Pradesh,Growth Hub,40.5,,21.986,1.0,1.0,32261.2
-Nagpur,Maharashtra,Growth Hub,46.7,,18.408,1.0,1.0,35598.1
-Coimbatore,Tamil Nadu,Growth Hub,33.2,,15.012,0.0,1.0,29647.9
+Chennai,Tamil Nadu,Metropolitan,34.3,7.87,16.387,1.0,1.0,32001.3
+Hyderabad,Telangana,Metropolitan,38.7,10.51,19.732,1.0,1.0,34232.1
+Kolkata,West Bengal,Metropolitan,49.9,8.5,18.184,1.0,1.0,32503.5
+Pune,Maharashtra,Metropolitan,39.1,25.22,10.204,1.0,1.0,36468.9
+Ahmedabad,Gujarat,Growth Hub,47.7,3.87,14.187,1.0,1.0,34991.7
+Surat,Gujarat,Growth Hub,41.8,12.2,10.961,0.0,1.0,30878.0
+Jaipur,Rajasthan,Growth Hub,51.5,14.91,17.847,1.0,1.0,32386.6
+Lucknow,Uttar Pradesh,Growth Hub,56.9,12.24,15.053,1.0,1.0,29648.5
+Indore,Madhya Pradesh,Growth Hub,40.5,3.32,21.986,1.0,1.0,32261.2
+Nagpur,Maharashtra,Growth Hub,46.7,12.66,18.408,1.0,1.0,35598.1
+Coimbatore,Tamil Nadu,Growth Hub,33.2,9.24,15.012,0.0,1.0,29647.9
 Visakhapatnam,Andhra Pradesh,Regional Emerging,51.7,58.22,6.566,0.0,1.0,
-Bhubaneswar,Odisha,Regional Emerging,44.9,,13.7,0.0,1.0,30134.3
-Kochi,Kerala,Regional Emerging,,,13.055,1.0,1.0,29838.2
-Vijayawada,Andhra Pradesh,Regional Emerging,39.7,,18.3,0.0,1.0,33715.0
-Mysuru,Karnataka,Regional Emerging,,,22.055,0.0,1.0,31408.1
-Bhopal,Madhya Pradesh,Regional Emerging,41.0,,13.223,1.0,1.0,30788.3
+Bhubaneswar,Odisha,Regional Emerging,44.9,23.37,13.7,0.0,1.0,30134.3
+Kochi,Kerala,Regional Emerging,,5.88,13.055,1.0,1.0,29838.2
+Vijayawada,Andhra Pradesh,Regional Emerging,39.7,9.84,18.3,0.0,1.0,33715.0
+Mysuru,Karnataka,Regional Emerging,,11.77,22.055,0.0,1.0,31408.1
+Bhopal,Madhya Pradesh,Regional Emerging,41.0,12.6,13.223,1.0,1.0,30788.3
