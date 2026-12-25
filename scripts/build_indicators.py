@@ -53,7 +53,7 @@ for r in read("green_cover_dynamic_world.csv").itertuples():
 # Only cities that already have a road density are added, so the table has no near-empty rows.
 collected = set(read("road_density_osm.csv").city)
 for r in read("numbeo_cost_of_living.csv").itertuples():
-    if r.city in collected:
+    if r.city in collected and pd.notna(r.single_person_inr_month):
         log.append(dict(
             city=r.city, indicator="cost_of_living_index", value=r.single_person_inr_month,
             unit="₹/month, one person, excluding rent", reference_year=2026, source_name="Numbeo",
