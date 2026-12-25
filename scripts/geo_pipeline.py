@@ -144,9 +144,11 @@ def roads(cities):
 
 
 # ---------------------------------------------------------------------- maps
-INK, MUTED, PAPER = "#1f1f1d", "#6b6a65", "#fcfcfb"
-GREEN, WATER, ROAD, ROAD_MAJOR, METRO, AIR = (
-    "#a9d3a0", "#9cc7ea", "#c9c7c0", "#7d7b74", "#b5179e", "#d1480f")
+# Order: ink, muted, paper, green, water, road, major road, metro, airport, sea, land, city boundary
+LIGHT = ("#1f1f1d", "#6b6a65", "#fcfcfb", "#a9d3a0", "#9cc7ea", "#c9c7c0", "#7d7b74", "#b5179e", "#d1480f",
+         "#e3eff9", "#f3f2ee", "#1f1f1d")
+DARK = ("#f3f1ea", "#aab6d6", "#0b1a40", "#2c7d55", "#2f62ad", "#34497f", "#7f90bf", "#ff5148", "#ff9a3d",
+        "#0f2759", "#142856", "#e9b949")  # website
 
 
 def places(city, b):
@@ -204,7 +206,10 @@ def shown(values, column, fmt):
     return "no data" if value is None or pd.isna(value) else fmt(value)
 
 
-def maps(cities):
+def maps(cities, theme=LIGHT, web=None):
+    """Save one PNG per city. With web=folder, save only the map (no title, card or legend) for the website."""
+    INK, MUTED, PAPER, GREEN, WATER, ROAD, ROAD_MAJOR, METRO, AIR, SEA, LAND, BORDER = theme
+    notes = {}
     MAPS.mkdir(parents=True, exist_ok=True)
     cfg = config()
     table = pd.read_csv(MASTER).set_index("city") if MASTER.exists() else pd.DataFrame()
@@ -253,8 +258,8 @@ def maps(cities):
         ax = fig.add_axes([0.01, 0.05, 0.68, 0.85])
         ax.set_facecolor(PAPER)
         if len(sea):
-            sea.plot(ax=ax, color="#e3eff9", linewidth=0, zorder=-1)
-        b.plot(ax=ax, facecolor="#f3f2ee", edgecolor="none", zorder=0)
+            sea.plot(ax=ax, color=SEA, linewidth=0, zorder=-1)
+        b.plot(ax=ax, facecolor=LAND, edgecolor="none", zorder=0)
         for gdf, style in ((green, dict(color=GREEN, zorder=1)), (water, dict(color=WATER, zorder=2)),
                            (rivers, dict(color=WATER, lw=1.1, zorder=2))):
             if len(gdf):
@@ -270,7 +275,7 @@ def maps(cities):
         outline = b.boundary
         if "wards" in b["method"].iloc[0]:  # hide hairline gaps between wards (drawing only)
             outline = b.buffer(80).buffer(-80).boundary
-        outline.plot(ax=ax, color=INK, linewidth=1.3, zorder=8)
+        outline.plot(ax=ax, color=BORDER, linewidth=1.3, zorder=8)
         for c in hubs.geometry:
             ax.plot(c.x, c.y, "s", ms=8, color=INK, mec=PAPER, mew=1.5, zorder=9)
 
@@ -310,6 +315,17 @@ def maps(cities):
         sx, sy = ax.get_xlim()[0] + pad, ax.get_ylim()[0] + pad * 0.3
         ax.plot([sx, sx + km * 1000], [sy, sy], color=INK, lw=2.5, zorder=12)
         ax.text(sx + km * 500, sy + pad * 0.2, f"{km} km", ha="center", fontsize=9, color=INK, zorder=12)
+
+        notes[city] = dict(airport=air_note, metro=bool(len(metro)))
+        if web:
+            if air is not None and x1 - pad < p.x < ax.get_xlim()[1]:  # keep the airport label inside the image
+                ax.set_xlim(right=p.x + 3 * pad)
+            wide, tall = np.ptp(ax.get_xlim()), np.ptp(ax.get_ylim())
+            fig.set_size_inches(9 * min(1, wide / tall), 9 * min(1, tall / wide))
+            ax.set_position([0, 0, 1, 1])
+            fig.savefig(Path(web) / f"{slug(city)}.webp", dpi=220, facecolor=PAPER, pil_kwargs=dict(quality=86, method=6))
+            plt.close(fig)
+            continue
 
         fig.text(0.02, 0.945, city, fontsize=24, fontweight="bold", color=INK)
         fig.text(0.71, 0.86, "Indicators", fontsize=14, fontweight="bold", color=INK)
@@ -357,6 +373,7 @@ def maps(cities):
         plt.close(fig)
         print(f"{city}: {out.relative_to(ROOT)} | metro segments {len(metro)}, stations {len(stops)}, "
               f"green {len(green)}, water {len(water)}, hubs {len(hubs)}, airport {air_note}")
+    return notes
 
 
 # -------------------------------------------------------------- Earth Engine

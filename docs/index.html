@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Urban India 20</title>
+<meta name="description" content="Air, green cover, roads, metro and living cost in 20 Indian cities, with a map of each. Data as of 25-12-2026.">
+<meta name="theme-color" content="#0b1a40">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1a40'/%3E%3Cpath d='M9 6l10 2 6 9-7 9-11-5z' fill='%23e9b949'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap bar">
+  <a class="site" href="#cities">Urban India 20</a>
+  <nav aria-label="Main">
+    <a href="#cities">Cities</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#table">Table</a>
+    <a href="#data">About the data</a>
+  </nav>
+</header>
+
+<main class="wrap" id="home">
+  <section class="open" id="cities">
+    <h1>Twenty Indian cities, drawn to the same scale</h1>
+    <p class="lead">Pick what to compare. Then choose a city to open its full map.</p>
+    <p class="asof">Data as of 25-12-2026</p>
+    <div class="modes" id="modes" role="group" aria-label="What to compare"></div>
+    <div class="reading">
+      <p id="reading" aria-live="polite"></p>
+      <div class="key" id="key"></div>
+    </div>
+    <div id="tiers"></div>
+    <p class="scale"><i></i>20 km. Delhi is the whole territory, including rural land. Surat is a 12 km circle, because no open boundary was found.</p>
+  </section>
+
+  <section class="block" id="dashboard">
+    <h2>Explore it in Tableau</h2>
+    <p>Filter by city group or metro, and hover over any mark for details. If it doesn't load, <a href="https://public.tableau.com/app/profile/antyakula.harshith/viz/urban-india-20/Dashboard1">open it on Tableau Public</a>.</p>
+    <div class="tableau">
+      <iframe title="Urban India 20 dashboard on Tableau Public" loading="lazy" allowfullscreen
+        src="https://public.tableau.com/views/urban-india-20/Dashboard1?:showVizHome=no&amp;:embed=y&amp;:device=desktop&amp;:toolbar=bottom&amp;:tabs=no"></iframe>
+    </div>
+  </section>
+
+  <section class="block" id="table">
+    <h2>All the numbers</h2>
+    <p>Choose a column heading to sort. An orange star marks a low-confidence value.</p>
+    <div class="scroll"><table><thead><tr id="heads"></tr></thead><tbody id="rows"></tbody></table></div>
+  </section>
+
+  <section class="block" id="data">
+    <h2>About the data</h2>
+    <p>Collected up to 25-12-2026. It is a snapshot and does not update by itself. Each source covers its own period.</p>
+    <div class="notes">
+      <dl>
+        <dt>PM2.5, March 2025 to February 2026</dt>
+        <dd>Average of official CPCB monitors inside the city, from the OpenAQ archive. Fewer than 3 monitors means low confidence.</dd>
+        <dt>Green cover, 2025</dt>
+        <dd>Trees, grass and shrub seen by satellite, from Dynamic World (Google and World Resources Institute). Crops are not counted.</dd>
+        <dt>Roads and maps, 16 December 2026</dt>
+        <dd>OpenStreetMap, through Overture Maps. Volunteers draw it, so some cities are mapped more fully than others.</dd>
+      </dl>
+      <dl>
+        <dt>Living cost, 25 December 2026</dt>
+        <dd>Numbeo's estimate for one person, without rent, based on prices sent in by users.</dd>
+        <dt>Metro, December 2026, and airports, April 2025 to March 2026</dt>
+        <dd>PIB, PM India and news reports for metro. Airports Authority of India for passengers.</dd>
+        <dt>What this cannot tell you</dt>
+        <dd>The 20 cities were chosen by hand. They are not a ranking, and they do not stand for all of urban India. The numbers show patterns, not causes.</dd>
+      </dl>
+    </div>
+    <p><a href="https://github.com/Harshith-0078/urban-india-20/blob/main/reports/final_report.md">Read the full report</a> or <a href="https://github.com/Harshith-0078/urban-india-20">see the code and sources on GitHub</a>.</p>
+  </section>
+</main>
+
+<main class="wrap view" id="view" hidden></main>
+
+<footer><div class="wrap">Data as of 25-12-2026. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL), via Overture Maps. Pune and Ahmedabad boundaries: <a href="https://github.com/datameet/Municipal_Spatial_Data">DataMeet</a> (CC BY-SA 2.5 India). Typeface: Anek by Ek Type.</div></footer>
+<noscript><p class="wrap">This page needs JavaScript to draw the cities. The maps and numbers are also on GitHub.</p></noscript>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

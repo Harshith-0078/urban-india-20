@@ -2,7 +2,11 @@
 
 A data-driven comparison of livability, infrastructure, environmental quality and affordability across 20 Indian cities.
 
-**Status:** all parts are built (December 2026). See the [Tableau dashboard](https://public.tableau.com/app/profile/antyakula.harshith/viz/urban-india-20/Dashboard1) and the [final report](reports/final_report.md). The dashboard steps are in [this guide](tableau/dashboard_guide.md).
+**Website:** https://harshith-0078.github.io/urban-india-20/ (click a city to see its map)
+
+**Data as of 25-12-2026.** Each source covers its own period, listed in the [final report](reports/final_report.md).
+
+**Status:** all parts are built. See the [Tableau dashboard](https://public.tableau.com/app/profile/antyakula.harshith/viz/urban-india-20/Dashboard1) and the [final report](reports/final_report.md). The dashboard steps are in [this guide](tableau/dashboard_guide.md).
 
 The 20 cities are a purposive sample, not an official ranking or a representative sample of urban India.
 
@@ -71,6 +75,7 @@ Run from the project folder, in this order:
 | 3. Analyse | `notebooks/03_exploratory_analysis.ipynb` | `visualisations/charts/` |
 | 4. Maps | `scripts/geo_pipeline.py maps` | `visualisations/city_maps/` |
 | 5. Dashboard file | `scripts/make_tableau_file.py` | `tableau/urban_india_20_tableau.csv` |
+| 6. Website | `scripts/build_website.py` | `docs/` |
 
 The collected data is already saved, so steps 2, 3 and 5 work without step 1. Living cost and metro status were collected by hand.
 
