@@ -18,6 +18,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import osmnx as ox
+import numpy as np
 import pandas as pd
 import shapely
 from matplotlib.lines import Line2D
@@ -32,7 +33,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "data/raw/city_geo_config.csv"
 BOUNDARIES = ROOT / "data/raw/boundaries"
 ROADS_CSV = ROOT / "data/raw/road_density_osm.csv"
-INDICATORS = ROOT / "data/raw/all_indicators.csv"
+MASTER = ROOT / "data/processed/urban_india_20_master.csv"
 MAPS = ROOT / "visualisations/city_maps"
 
 ox.settings.use_cache = True
@@ -159,6 +160,8 @@ def airport(iata, infra):
     if not iata:
         return None
     found = infra[(infra.subtype == "airport") & (infra.iata == iata)]
+    if len(found) > 1:  # e.g. Hyderabad's expansion area carries the same code
+        found = found[found["class"] == "international_airport"]
     if len(found) != 1:
         raise ValueError(f"{len(found)} airports tagged iata={iata}")
     return found
@@ -169,13 +172,19 @@ def open_metro(row, segments, stations, b):
 
     OSM sometimes maps unopened lines as ordinary track. Those lines are listed per
     city in city_geo_config.csv: "not_open" names are dropped, and "partly_open"
-    names are kept only within 1 km of a mapped station.
+    names are kept only within 1 km of a mapped station. "unopened_end" is
+    "line name: stations" for track past the last open station.
     """
     m = segments[segments["class"].isin(["subway", "light_rail"])
                  & ~segments.rail_flags.str.contains("under_construction|abandoned")]
     names = m.name.fillna("")
     if row.metro_not_open:
         m = m[~names.str.contains(row.metro_not_open)]
+    if row.metro_unopened_end and len(m):
+        line, closed = row.metro_unopened_end.split(": ")
+        named = stations[stations.name.notna()].reset_index(drop=True)
+        nearest = [named.name[named.distance(g).idxmin()] for g in m.geometry.interpolate(0.5, normalized=True)]
+        m = m[~(m.name.fillna("").eq(line) & np.isin(nearest, closed.split("|")))]
     if row.metro_partly_open and len(m):
         partly = m.name.fillna("").str.contains(row.metro_partly_open)
         near = m[partly].copy()
@@ -192,13 +201,13 @@ def open_metro(row, segments, stations, b):
 
 def shown(values, column, fmt):
     value = values.get(column)
-    return "not yet collected" if value is None or pd.isna(value) else fmt(value)
+    return "no data" if value is None or pd.isna(value) else fmt(value)
 
 
 def maps(cities):
     MAPS.mkdir(parents=True, exist_ok=True)
     cfg = config()
-    table = pd.read_csv(INDICATORS).set_index("city") if INDICATORS.exists() else pd.DataFrame()
+    table = pd.read_csv(MASTER).set_index("city") if MASTER.exists() else pd.DataFrame()
     pm = ROOT / "data/raw/pm25_city_means.csv"
     monitors = pd.read_csv(pm).set_index("city").stations_used.to_dict() if pm.exists() else {}
     for city in cities:
@@ -227,7 +236,16 @@ def maps(cities):
         stops = inside[inside["class"] == "subway_station"]
         metro = open_metro(cfg.loc[city], overture.load("segment", slug(city), ll.total_bounds).to_crs(utm),
                            points[points["class"] == "subway_station"], b)
-        hubs = inside[(inside["class"] == "railway_station")
+        if values.get("metro_operational") == 0:  # track that exists but carries no passengers
+            metro = metro.iloc[:0]
+        closed = cfg.loc[city].metro_closed_stations.split("|")
+        stops = stops[~stops.name.isin(closed)]
+        stops = stops[stops.distance(metro.union_all()) < 200] if len(metro) else stops.iloc[:0]
+        if len(stops):  # drop depots and loose pieces that no open station touches
+            pieces = gpd.GeoSeries([metro.buffer(50).union_all()], crs=utm).explode()
+            pieces = pieces[pieces.distance(stops.union_all()) < 200]
+            metro = metro[metro.intersects(pieces.union_all())]
+        hubs = inside[inside["class"].isin(["railway_station", "stop_position"])
                       & inside.name.isin([h for h in cfg.loc[city].rail_hubs.split("|") if h])]
         hubs = hubs.drop_duplicates("name")
 
@@ -249,33 +267,38 @@ def maps(cities):
             metro.plot(ax=ax, color=METRO, linewidth=1.8, zorder=6)
         if len(stops):
             stops.plot(ax=ax, color=PAPER, edgecolor=METRO, markersize=9, linewidth=0.8, zorder=7)
-        b.boundary.plot(ax=ax, color=INK, linewidth=1.3, zorder=8)
+        outline = b.boundary
+        if "wards" in b["method"].iloc[0]:  # hide hairline gaps between wards (drawing only)
+            outline = b.buffer(80).buffer(-80).boundary
+        outline.plot(ax=ax, color=INK, linewidth=1.3, zorder=8)
         for c in hubs.geometry:
             ax.plot(c.x, c.y, "s", ms=8, color=INK, mec=PAPER, mew=1.5, zorder=9)
 
         x0, y0, x1, y1 = b.total_bounds
         pad = 0.04 * max(x1 - x0, y1 - y0)
         ax.set_xlim(x0 - pad, x1 + pad)
-        ax.set_ylim(y0 - pad, y1 + pad)
+        ax.set_ylim(y0 - pad * 2, y1 + pad)
         air = airport(cfg.loc[city].airport_iata, infra)
         air_note = "none"
         if air is not None:
             p = air.to_crs(utm).centroid.iloc[0]
             code, away = cfg.loc[city].airport_iata, b.distance(p).iloc[0] / 1000
-            air_note = f"{code}, " + ("inside boundary" if away == 0 else f"{away:.0f} km outside boundary")
-            if away and (away > 15):  # too far to show: point towards it from the edge
+            air_note = f"{code}, " + ("inside boundary" if away == 0 else "at the city edge" if away < 1 else f"{away:.0f} km outside boundary")
+            if away > 15 or away * 1000 > (x1 - x0):  # too far to show: point towards it from the edge
                 centre = Point((x0 + x1) / 2, (y0 + y1) / 2)
                 frame = Polygon([(x0, y0), (x1, y0), (x1, y1), (x0, y1)])
                 edge = LineString([centre, p]).intersection(frame.exterior)
+                if edge.x > x1 - 1:  # room for the label to the right of the city
+                    ax.set_xlim(x0 - pad, x1 + 0.22 * (x1 - x0))
                 ax.annotate("", xytext=(edge.x, edge.y),
                             xy=(edge.x + (p.x - centre.x) / centre.distance(p) * pad * 0.9,
                                 edge.y + (p.y - centre.y) / centre.distance(p) * pad * 0.9),
                             arrowprops=dict(arrowstyle="-|>", color=AIR, lw=2.5), zorder=10)
                 ax.annotate(f"{code} airport\n{away:.0f} km beyond", (edge.x, edge.y), (0, -10),
-                            textcoords="offset points", ha="right", va="top", fontsize=9, color=INK, zorder=10)
+                            textcoords="offset points", ha="left" if edge.x > x1 - 1 else "right", va="top", fontsize=9, color=INK, zorder=10)
             else:
                 ax.set_xlim(min(x0, p.x) - pad, max(x1, p.x) + pad)
-                ax.set_ylim(min(y0, p.y) - pad, max(y1, p.y) + pad)
+                ax.set_ylim(min(y0, p.y) - pad * 2, max(y1, p.y) + pad)
                 ax.plot(p.x, p.y, "^", ms=13, color=AIR, mec=PAPER, mew=1.5, zorder=10)
                 ax.annotate(code, (p.x, p.y), (9, 5), textcoords="offset points",
                             fontsize=10, fontweight="bold", color=INK, zorder=11,
@@ -283,19 +306,21 @@ def maps(cities):
         ax.set_aspect("equal")
         ax.set_axis_off()
 
-        # 10 km scale bar
-        sx, sy = ax.get_xlim()[0] + pad, ax.get_ylim()[0] + pad * 0.5
-        ax.plot([sx, sx + 10_000], [sy, sy], color=INK, lw=2.5, zorder=12)
-        ax.text(sx + 5_000, sy + pad * 0.2, "10 km", ha="center", fontsize=9, color=INK, zorder=12)
+        km = 10 if x1 - x0 > 20_000 else 5  # scale bar
+        sx, sy = ax.get_xlim()[0] + pad, ax.get_ylim()[0] + pad * 0.3
+        ax.plot([sx, sx + km * 1000], [sy, sy], color=INK, lw=2.5, zorder=12)
+        ax.text(sx + km * 500, sy + pad * 0.2, f"{km} km", ha="center", fontsize=9, color=INK, zorder=12)
 
         fig.text(0.02, 0.945, city, fontsize=24, fontweight="bold", color=INK)
         fig.text(0.71, 0.86, "Indicators", fontsize=14, fontweight="bold", color=INK)
+        weak = lambda name: " (low confidence)" if values.get(f"{name}_confidence") == "low" else ""
         yes_no = lambda v: "Yes" if int(v) == 1 else "No"
         card = [
-            ("PM2.5, annual mean", shown(values, "pm25_ug_m3", lambda v: f"{v:g} µg/m³ ({monitors.get(city, '?')} monitors)"
-                                         .replace("(1 monitors)", "(1 monitor)"))),
-            ("Green cover (satellite)", shown(values, "green_cover_pct", lambda v: f"{v:.1f}%")),
-            ("Road density", shown(values, "road_density_km_sqkm", lambda v: f"{v:.1f} km/km²")),
+            ("PM2.5, annual mean", shown(values, "pm25_ug_m3", lambda v: f"{v:.1f} µg/m³ ({monitors.get(city, '?')} monitors)"
+                                         .replace("(1 monitors)", "(1 monitor)")
+                                         .replace(")", ", low confidence)" if weak("pm25") else ")"))),
+            ("Green cover (satellite)", shown(values, "green_cover_pct", lambda v: f"{v:.1f}%{weak('green_cover')}")),
+            ("Road density", shown(values, "road_density_km_sqkm", lambda v: f"{v:.1f} km/km²{weak('road_density')}")),
             ("Metro operational", shown(values, "metro_operational", yes_no)),
             ("Airport operational", shown(values, "airport_operational", yes_no)),
             ("Living cost, one person, excl. rent", shown(values, "cost_of_living_index", lambda v: f"₹{v:,.0f} per month")),
@@ -307,7 +332,8 @@ def maps(cities):
             fig.text(0.71, y, label, fontsize=9.5, color=MUTED)
             fig.text(0.71, y - 0.022, text, fontsize=12, color=INK)
 
-        key = [Line2D([], [], color=INK, lw=1.3, label="City boundary"),
+        key = [Line2D([], [], color=INK, lw=1.3, label="12 km circle, not the official boundary"
+                      if "FALLBACK" in b["method"].iloc[0] else "City boundary"),
                Patch(color=GREEN, label="Parks, forest, grass (OSM)"),
                Patch(color=WATER, label="Water"),
                Line2D([], [], color=ROAD_MAJOR, lw=1.4, label="Motorway, trunk, primary road"),
@@ -322,7 +348,7 @@ def maps(cities):
             key.append(Line2D([], [], lw=0, marker="^", color=AIR, ms=9, label="Passenger airport"))
         fig.legend(handles=key, loc="lower left", bbox_to_anchor=(0.70, 0.06), frameon=False,
                    fontsize=10, labelcolor=INK)
-        fig.text(0.02, 0.018, f"Boundary: {b['method'].iloc[0]}. Map data © OpenStreetMap contributors, via Overture Maps "
+        fig.text(0.02, 0.018, f"Boundary: {b['method'].iloc[0].replace('FALLBACK 12 km buffer', '12 km circle around the centre')}. Map data © OpenStreetMap contributors, via Overture Maps "
                  f"{overture.RELEASE}. "
                  "Mapped green areas are OSM features and will not match the satellite green cover figure.",
                  fontsize=8, color=MUTED)

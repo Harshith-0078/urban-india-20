@@ -2,7 +2,7 @@
 
 A data-driven comparison of livability, infrastructure, environmental quality and affordability across 20 Indian cities.
 
-**Status:** Phase 4 of 6 complete (clean 20-city table ready).
+**Status:** Phase 5 of 6 complete (charts and city maps ready).
 
 The 20 cities are a purposive sample, not an official ranking or a representative sample of urban India.
 
@@ -27,11 +27,12 @@ Every collected value is logged with its URL, reference year and access date in 
 
 The final table is [`urban_india_20_master.csv`](data/processed/urban_india_20_master.csv), explained in the [data dictionary](data/processed/data_dictionary.md) and built by `notebooks/02_data_cleaning.ipynb`.
 
-## Pilot maps
+## Charts and maps
 
+All 10 charts are in [`visualisations/charts`](visualisations/charts), made by `notebooks/03_exploratory_analysis.ipynb`. All 20 city maps are in [`visualisations/city_maps`](visualisations/city_maps), made by `scripts/geo_pipeline.py maps`.
+
+![All 20 cities on every indicator](visualisations/charts/10_city_comparison.png)
 ![Delhi](visualisations/city_maps/delhi.png)
-![Bengaluru](visualisations/city_maps/bengaluru.png)
-![Visakhapatnam](visualisations/city_maps/visakhapatnam.png)
 
 Map data © OpenStreetMap contributors (ODbL), via Overture Maps. Pune and Ahmedabad boundaries: [Municipal Spatial Data](https://github.com/datameet/Municipal_Spatial_Data) by the DataMeet community (CC BY-SA 2.5 India), ward outlines joined together.
 
@@ -47,6 +48,8 @@ Map data © OpenStreetMap contributors (ODbL), via Overture Maps. Pune and Ahmed
 - Living costs are crowd-sourced Numbeo estimates and leave out rent, which differs a lot between cities.
 - Green cover counts trees, grass and shrub, not crops. With crops included, Delhi rises from 13.8% to 39.6%, because its boundary contains farmland. Surat rises from 12.2% to 41.5%.
 - Each 10 m pixel gets one class, so trees between houses are often counted as built-up. This can understate green cover in leafy, low-rise cities; Kochi (5.9%) may be an example.
+- Correlations use at most 20 hand-picked cities, so they show patterns here and not causes. The link between green cover and road density weakens from -0.49 to -0.36 without Delhi and Visakhapatnam.
+- City maps draw only metro lines found to be open in December 2026. Some stations on Pune's Line 3 were still closed, and only the ones named in news reports are left out.
 - Road density depends on how completely volunteers have mapped each city in OpenStreetMap.
 
 ## Setup (Windows)

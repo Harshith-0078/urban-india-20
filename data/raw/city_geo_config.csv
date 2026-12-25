@@ -1,21 +1,21 @@
-city,osm_id,boundary_url,boundary_note,center_lat,center_lon,airport_iata,rail_hubs,metro_not_open,metro_partly_open,metro_note
-Delhi,R1942586,,"National Capital Territory. The OSM 'city' relation (R21180767) omits New Delhi and the Cantonment, so it is not used.",28.6139,77.2090,DEL,New Delhi|Delhi Junction|Hazrat Nizamuddin Junction,,,
-Mumbai,R7888990,,Municipal boundary,,,BOM,,,,
-Bengaluru,R7902476,,Municipal boundary (former BBMP area),12.9716,77.5946,BLR,Krantivira Sangolli Rayanna (Bengaluru)|Yesvantpur Junction|Sir M Visvesvaraya Terminal,Phase 2A|Phase 2B|Test track,Pink Line,"Blue Line and the underground Pink Line were not open on 24 Dec 2026, but OSM maps them as normal track"
-Chennai,R1766358,,Municipal boundary,,,MAA,,,,
-Hyderabad,R7868535,,Municipal boundary (GHMC),,,HYD,,,,
-Kolkata,R9381363,,"Municipal boundary (Kolkata Municipal Corporation only, not Greater Kolkata)",,,CCU,,,,
-Pune,,https://raw.githubusercontent.com/datameet/Municipal_Spatial_Data/9b4d1c2ece54cdeb6f5e8bad9ccad7844f783b17/Pune/pune-electoral-wards_2022.geojson,2022 municipal ward map joined together. Not in OSM,,,PNQ,,,,
-Ahmedabad,,https://raw.githubusercontent.com/datameet/Municipal_Spatial_Data/9b4d1c2ece54cdeb6f5e8bad9ccad7844f783b17/Ahmedabad/Wards.geojson,Municipal ward map joined together. Not in OSM,,,AMD,,,,
-Surat,,,"No open municipal boundary found. 12 km circle (452 sq km), close to the official 461.6 sq km",21.19,72.83,STV,,,,
-Jaipur,R7923743,,Municipal boundary,,,JAI,,,,
-Lucknow,R10020494,,City-level administrative unit; smaller than the municipal area after its recent expansion,,,LKO,,,,
-Indore,R16636427,,"City unit in OSM; covers the older city, smaller than the current municipal area",,,IDR,,,,
-Nagpur,R12969115,,Municipal boundary,,,NAG,,,,
-Coimbatore,R7901933|R7901592|R7901555|R7901764|R7901728,,The five municipal zones joined together,,,CJB,,,,
-Visakhapatnam,R17493324,,Greater Visakhapatnam Municipal Corporation,17.7041,83.2977,VTZ,Visakhapatnam,,,
-Bhubaneswar,R7901215,,Municipal boundary,,,BBI,,,,
-Kochi,R11322588,,Municipal boundary (Kochi Corporation),,,COK,,,,
-Vijayawada,R20784170,,Municipal boundary,,,VGA,,,,
-Mysuru,R19125269,,Municipal boundary,,,MYQ,,,,
-Bhopal,R16645924,,City unit in OSM,,,BHO,,,,
+city,osm_id,boundary_url,boundary_note,center_lat,center_lon,airport_iata,rail_hubs,metro_not_open,metro_partly_open,metro_unopened_end,metro_closed_stations,metro_note
+Delhi,R1942586,,"National Capital Territory. The OSM 'city' relation (R21180767) omits New Delhi and the Cantonment, so it is not used.",28.6139,77.2090,DEL,New Delhi|Delhi Junction|Hazrat Nizamuddin Junction,,,,,
+Mumbai,R7888990,,Municipal boundary,,,BOM,Mumbai CSMT|Mumbai Central|Bandra Terminus|Lokmanya Tilak Terminus,Depot Line,,Line 7: Airport Colony Station|Sahar Road,,Line 7A beyond Gundavali was not open. Line 2B is open from Chembur to Mandale only
+Bengaluru,R7902476,,Municipal boundary (former BBMP area),12.9716,77.5946,BLR,Krantivira Sangolli Rayanna (Bengaluru)|Yesvantpur Junction|Sir M Visvesvaraya Terminal,Phase 2A|Phase 2B|Test track,Pink Line,,,"Blue Line and the underground Pink Line were not open on 24 Dec 2026, but OSM maps them as normal track"
+Chennai,R1766358,,Municipal boundary,,,MAA,Puratchi Thalaivar Dr. M. G. Ramachandran Central|Chennai Egmore,Test Track|corridor switch,,,Madhavaram Depot|Sholinganallur Metro,Yellow Line open from Poonamallee to Vadapalani only (since October 2026)
+Hyderabad,R7868535,,Municipal boundary (GHMC),,,HYD,Secunderabad Junction|Hyderabad Deccan Nampally|Kacheguda,Brake Test Track,,,,
+Kolkata,R9381363,,"Municipal boundary (Kolkata Municipal Corporation only, not Greater Kolkata)",,,CCU,Sealdah|Kolkata,,,,,
+Pune,,https://raw.githubusercontent.com/datameet/Municipal_Spatial_Data/9b4d1c2ece54cdeb6f5e8bad9ccad7844f783b17/Pune/pune-electoral-wards_2022.geojson,2022 municipal ward map joined together. Not in OSM,,,PNQ,Pune Junction|Shivajinagar,,,,Baner Gaon|Baner Pashan Link Road|Bhosalenagar RBI,Line 3 opened on 4 Nov 2026 with some stations still closed. The closed ones named in the news are not drawn
+Ahmedabad,,https://raw.githubusercontent.com/datameet/Municipal_Spatial_Data/9b4d1c2ece54cdeb6f5e8bad9ccad7844f783b17/Ahmedabad/Wards.geojson,Municipal ward map joined together. Not in OSM,,,AMD,Ahmedabad Junction|Sabarmati Junction,,,,,
+Surat,,,"No open municipal boundary found. 12 km circle (452 sq km), close to the official 461.6 sq km",21.19,72.83,STV,Surat|Udhna Junction,,,,,Trial runs only. No metro is drawn
+Jaipur,R7923743,,Municipal boundary,,,JAI,Jaipur Junction|Gandhi Nagar Jaipur,,,,,
+Lucknow,R10020494,,City-level administrative unit; smaller than the municipal area after its recent expansion,,,LKO,Lucknow Charbagh|Lucknow Junction|Gomti Nagar,,,,,
+Indore,R16636427,,"City unit in OSM; covers the older city, smaller than the current municipal area",,,IDR,Indore Junction,,,,,Open from Gandhi Nagar to Malviya Nagar Chauraha (Radisson Square)
+Nagpur,R12969115,,Municipal boundary,,,NAG,Nagpur Junction railway station|Itwari Junction,,,,,
+Coimbatore,R7901933|R7901592|R7901555|R7901764|R7901728,,The five municipal zones joined together,,,CJB,Coimbatore Junction|Podanur Junction,,,,,
+Visakhapatnam,R17493324,,Greater Visakhapatnam Municipal Corporation,17.7041,83.2977,VTZ,Visakhapatnam,,,,,
+Bhubaneswar,R7901215,,Municipal boundary,,,BBI,Bhubaneswar,,,,,
+Kochi,R11322588,,Municipal boundary (Kochi Corporation),,,COK,Ernakulam Junction|Ernakulam Town,,,,,
+Vijayawada,R20784170,,Municipal boundary,,,VGA,Vijayawada Junction,,,,,
+Mysuru,R19125269,,Municipal boundary,,,MYQ,Mysore Junction,,,,,
+Bhopal,R16645924,,City unit in OSM,,,BHO,Bhopal Junction|Rani Kamlapati,,,,,
