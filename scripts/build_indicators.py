@@ -49,6 +49,18 @@ for r in read("green_cover_dynamic_world.csv").itertuples():
         confidence="high" if r.classified_pct_of_boundary > 95 else "low",
         notes=f"Trees only {r.trees_only_pct:.1f}%; with crops {r.green_plus_crops_pct:.1f}%"))
 
+# Copied by hand from Numbeo city pages (its terms prohibit automated collection).
+# Only cities that already have a road density are added, so the table has no near-empty rows.
+collected = set(read("road_density_osm.csv").city)
+for r in read("numbeo_cost_of_living.csv").itertuples():
+    if r.city in collected:
+        log.append(dict(
+            city=r.city, indicator="cost_of_living_index", value=r.single_person_inr_month,
+            unit="₹/month, one person, excluding rent", reference_year=2026, source_name="Numbeo",
+            source_url=r.source_url, date_accessed=r.date_accessed,
+            method_or_boundary="Numbeo estimate from user-submitted prices", confidence="medium",
+            notes="Crowd-sourced snapshot that changes over time. Rent is not included"))
+
 log = pd.DataFrame(log)
 unknown = set(log.indicator) - set(INDICATORS)
 assert not unknown, f"unknown indicators: {unknown}"

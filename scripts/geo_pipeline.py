@@ -292,7 +292,7 @@ def maps(cities):
             ("Road density", shown(values, "road_density_km_sqkm", lambda v: f"{v:.1f} km/km²")),
             ("Metro operational", shown(values, "metro_operational", yes_no)),
             ("Airport operational", shown(values, "airport_operational", yes_no)),
-            ("Cost of living index", shown(values, "cost_of_living_index", lambda v: f"{v:g} (New York = 100)")),
+            ("Living cost, one person, excl. rent", shown(values, "cost_of_living_index", lambda v: f"₹{v:,.0f} per month")),
             ("Mapped area", f"{b.area.iloc[0] / 1e6:,.0f} km²"),
             ("Airport location", air_note),
         ]

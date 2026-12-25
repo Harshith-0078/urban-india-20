@@ -21,7 +21,7 @@ The 20 cities are a purposive sample, not an official ranking or a representativ
 | `road_density_km_sqkm` | Infrastructure | km per km² | OpenStreetMap via Overture Maps 2026-12-16.0 |
 | `metro_operational` | Infrastructure | 1 / 0 | Metro operators / MoHUA |
 | `airport_operational` | Connectivity | 1 / 0 | AAI / DGCA |
-| `cost_of_living_index` | Affordability | Index | Numbeo (dated snapshot) |
+| `cost_of_living_index` | Affordability | ₹ per month, one person, excluding rent | Numbeo (dated snapshot) |
 
 Every collected value is logged with its URL, reference year and access date in `data/raw/source_log.csv`. Missing values stay missing.
 
@@ -37,6 +37,7 @@ Map data © OpenStreetMap contributors (ODbL), via Overture Maps.
 
 - Visakhapatnam's PM2.5 comes from a single monitor, so it is a low-confidence value for the whole city.
 - Boundaries are administrative. Delhi is the whole National Capital Territory, which includes rural land; the others are municipal areas.
+- Living costs are crowd-sourced Numbeo estimates and leave out rent, which differs a lot between cities.
 - Green cover counts trees, grass and shrub, not crops. With crops included, Delhi rises from 13.8% to 39.6%, because its boundary contains farmland.
 - Road density depends on how completely volunteers have mapped each city in OpenStreetMap.
 

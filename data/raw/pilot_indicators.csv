@@ -1,4 +1,4 @@
 city,state,tier_group,pm25_ug_m3,green_cover_pct,road_density_km_sqkm,metro_operational,airport_operational,cost_of_living_index
-Delhi,Delhi (NCT),Metropolitan,98.8,13.76,13.589,1.0,1.0,
+Delhi,Delhi (NCT),Metropolitan,98.8,13.76,13.589,1.0,1.0,34492.6
 Bengaluru,Karnataka,Metropolitan,30.7,10.74,19.588,1.0,1.0,
 Visakhapatnam,Andhra Pradesh,Regional Emerging,51.7,58.22,6.566,0.0,1.0,
