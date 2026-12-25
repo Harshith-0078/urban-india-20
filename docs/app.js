@@ -218,6 +218,9 @@ async function show(first) {
     current = city;
     $("main").hidden = !!city;
     $("view").hidden = !city;
+    const mark = `icons/${city ? city.id : "home"}.svg`;  // the city's own landmark in the header and the browser tab
+    $("logo").src = mark;
+    $("tab").href = mark;
     document.title = city ? `${city.name} | Urban India 20` : "Urban India 20";
     document.documentElement.style.scrollBehavior = "auto";
     if (city) {

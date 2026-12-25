@@ -49,7 +49,9 @@ p { margin: 0; }
 
 /* Top bar; on phones it becomes a bottom bar */
 .bar { position: sticky; top: 0; z-index: 5; height: var(--bar); padding: 0 var(--side); display: flex; align-items: center; justify-content: space-between; gap: 1rem; background: linear-gradient(var(--night) 88%, transparent); }
-.site { color: var(--text); text-decoration: none; font-weight: 600; font-size: 1.1rem; }
+.site { display: flex; align-items: center; gap: .75rem; color: var(--text); text-decoration: none; font-weight: 600; font-size: 1.1rem; }
+.site img { width: 3.25rem; height: 3.25rem; }
+.site b { font-weight: 600; line-height: 1.35; }
 .site span { display: block; font-weight: 400; font-size: .85rem; line-height: 1.2; color: var(--gold); }
 .dock { display: flex; gap: .2rem; background: var(--navy); border-radius: 99px; padding: .3rem; box-shadow: 0 8px 24px #0a152a80; }
 .dock a { display: flex; align-items: center; gap: .5rem; padding: .5rem 1rem; border-radius: 99px; color: var(--soft); text-decoration: none; font-size: .95rem; }
@@ -187,6 +189,7 @@ footer { max-width: 1440px; margin: 0 auto; padding: 1rem var(--side) 3rem; colo
 }
 @media (max-width: 860px) {
   :root { --bar: 3.8rem; }
+  .site img { width: 2.8rem; height: 2.8rem; }
   body { padding-bottom: 5.5rem; }
   .dock { position: fixed; z-index: 6; left: 0; right: 0; bottom: 0; border-radius: 22px 22px 0 0; justify-content: space-around; padding: .5rem .4rem calc(.5rem + env(safe-area-inset-bottom)); background: #f1ece0; box-shadow: 0 -8px 24px #0a152a80; }
   .dock a { flex-direction: column; gap: .1rem; font-size: .75rem; padding: .2rem .6rem; color: var(--ink-soft); }
